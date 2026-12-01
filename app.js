@@ -1,8 +1,10 @@
 let appData = { titleToId: {}, nodes: [] };
 let scale = 0.29, panX = 0, panY = 0;
 
-// Expliziter Ebenen-Zustand: Bleibt beim freien Zoomen fixiert, bis eine andere Ebene gewählt
-// oder die aktive Ebene erneut angeklickt (abgewählt) wird.
+// Aktive Hauptansicht: 'wissensraum' | 'ist-zustand'
+let activeAppView = 'wissensraum';
+
+// Expliziter Ebenen-Zustand im Wissensraum
 let viewLevel = 'macro'; // 'macro' | 'meso' | 'micro'
 let activeDomainId = null;
 let activeTopicId = null;
@@ -10,12 +12,17 @@ let activeReaderNodeId = null;
 let maxGradeFilter = null; // null = Alle (5-Q2), sonst 5..13
 let showAllAdmin = false;
 
+// Sessionfreie, flüchtige Selbstüberprüfung im aktuellen Browser-Zustand (ohne Login/Sessions)
+const selfCheckState = new Map(); // nodeId -> 'open' | 'practice' | 'secure'
+const expandedCheckIds = new Set();
+let statusDomainFilter = 'all';
+let statusStateFilter = 'all'; // 'all' | 'open' | 'practice' | 'secure' | 'with-content'
+
 let isAdmin = false;
 let ghConfig = null;
 
 const DOMAIN_IDS = new Set(['arithmetik-algebra', 'geometrie', 'analysis', 'stochastik']);
 
-// Helle, einladende Farbpalette für Tageslicht-Hintergrund & Bücher/Karten
 const APPLE_DOMAIN_PALETTES = {
   'arithmetik-algebra': ['#2B6CB0', '#3A7BD5', '#5271D6', '#6D65D4'],
   'geometrie':          ['#1D8A74', '#26967D', '#359E74', '#4BA365'],
@@ -129,27 +136,314 @@ function isNodeAllowedByGrade(node) {
   return (node.minGrade || 5) <= maxGradeFilter;
 }
 
-async function init() {
-  try {
-    const res = await fetch('data/nodes.json?v=' + Date.now());
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const parsed = await res.json();
-    if (parsed && Array.isArray(parsed.nodes)) {
-      appData = parsed;
-      appData.titleToId = appData.titleToId || {};
-      enrichNodeHierarchyAndColors();
+async function loadNodesData() {
+  const candidates = ['data/nodes.json', 'nodes.json', 'nodes_3.json'];
+  for (const path of candidates) {
+    try {
+      const res = await fetch(path + '?v=' + Date.now());
+      if (!res.ok) continue;
+      const parsed = await res.json();
+      if (parsed && Array.isArray(parsed.nodes)) {
+        appData = parsed;
+        appData.titleToId = appData.titleToId || {};
+        enrichNodeHierarchyAndColors();
+        return;
+      }
+    } catch (_) {
+      // Nächsten Pfad prüfen
     }
-  } catch (err) {
-    showToast('Hinweis: data/nodes.json konnte nicht geladen werden (' + err.message + ')');
-    console.error(err);
   }
+  showToast('Hinweis: JSON-Datenbasis konnte nicht geladen werden.');
+}
+
+async function init() {
+  await loadNodesData();
   restoreAdminSession();
   buildDomainNav();
   renderAll();
   setupSearch();
   focusOverview();
+  syncViewGlider();
 }
 
+/* =========================================================================
+   ELEGANTE UMSCHALTFUNKTION ZWISCHEN BEIDEN ANSICHTEN
+   ========================================================================= */
+function syncViewGlider() {
+  const glider = document.getElementById('viewSwitchGlider');
+  const btnW = document.getElementById('btnViewWissensraum');
+  const btnI = document.getElementById('btnViewIstZustand');
+  if (!glider || !btnW || !btnI) return;
+
+  const activeBtn = activeAppView === 'ist-zustand' ? btnI : btnW;
+  glider.style.width = activeBtn.offsetWidth + 'px';
+  glider.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+
+  btnW.classList.toggle('active', activeAppView === 'wissensraum');
+  btnI.classList.toggle('active', activeAppView === 'ist-zustand');
+  btnW.setAttribute('aria-selected', String(activeAppView === 'wissensraum'));
+  btnI.setAttribute('aria-selected', String(activeAppView === 'ist-zustand'));
+}
+
+function switchAppView(targetView) {
+  if (targetView !== 'wissensraum' && targetView !== 'ist-zustand') return;
+  activeAppView = targetView;
+  document.body.setAttribute('data-view', targetView);
+
+  const statusView = document.getElementById('statusView');
+  if (targetView === 'ist-zustand') {
+    statusView.classList.remove('hidden');
+    renderStatusView();
+  } else {
+    statusView.classList.add('hidden');
+    updateTransform();
+  }
+  syncViewGlider();
+}
+
+function handleBrandClick() {
+  if (activeAppView === 'ist-zustand') {
+    statusDomainFilter = 'all';
+    statusStateFilter = 'all';
+    renderStatusView();
+  } else {
+    focusOverview();
+  }
+}
+
+window.addEventListener('resize', () => {
+  syncInfiniteGrid();
+  syncViewGlider();
+});
+
+/* =========================================================================
+   ANSICHT 2: SELBSTÜBERPRÜFENDE IST-ZUSTANDS-DARSTELLUNG (OHNE SESSIONS)
+   ========================================================================= */
+function getSelfCheckState(nodeId) {
+  return selfCheckState.get(nodeId) || 'open';
+}
+
+function setSelfCheckState(nodeId, state) {
+  if (state === 'open') {
+    selfCheckState.delete(nodeId);
+  } else {
+    selfCheckState.set(nodeId, state);
+  }
+  renderStatusView();
+}
+
+function toggleSelfCheckDetails(nodeId) {
+  if (expandedCheckIds.has(nodeId)) {
+    expandedCheckIds.delete(nodeId);
+  } else {
+    expandedCheckIds.add(nodeId);
+  }
+  renderStatusView();
+}
+
+function resetSelfCheckState() {
+  selfCheckState.clear();
+  expandedCheckIds.clear();
+  renderStatusView();
+  showToast('Selbsteinschätzung zurückgesetzt');
+}
+
+function openNodeFromStatus(nodeId) {
+  switchAppView('wissensraum');
+  jumpToNode(nodeId);
+}
+
+function renderStatusView() {
+  const container = document.getElementById('statusContainer');
+  if (!container) return;
+
+  const nodeMap = new Map(appData.nodes.map(n => [n.id, n]));
+  const domains = appData.nodes.filter(n => n.level === 1 && isNodeAllowedByGrade(n));
+  const allBlocks = appData.nodes.filter(n => n.level >= 3 && isNodeAllowedByGrade(n));
+
+  let secureTotal = 0;
+  let practiceTotal = 0;
+  let openTotal = 0;
+  let contentFilledTotal = 0;
+
+  allBlocks.forEach(b => {
+    const st = getSelfCheckState(b.id);
+    if (st === 'secure') secureTotal++;
+    else if (st === 'practice') practiceTotal++;
+    else openTotal++;
+    if (hasReadableContent(b)) contentFilledTotal++;
+  });
+
+  const totalCount = allBlocks.length || 1;
+  const masteryPct = Math.round(((secureTotal + practiceTotal * 0.5) / totalCount) * 100);
+  const gradeLabelText = maxGradeFilter === null
+    ? 'Alle Stufen (5–Q2)'
+    : (maxGradeFilter === 11 ? 'Bis EF (Kl. 11)' : maxGradeFilter === 12 ? 'Bis Q1 (Kl. 12)' : maxGradeFilter === 13 ? 'Bis Q2 (Kl. 13)' : `Bis Klasse ${maxGradeFilter}`);
+
+  const domainCardsHtml = domains.map(dom => {
+    const domBlocks = allBlocks.filter(b => getDomainRootId(b, nodeMap) === dom.id);
+    const dTotal = domBlocks.length || 1;
+    const dSecure = domBlocks.filter(b => getSelfCheckState(b.id) === 'secure').length;
+    const dPractice = domBlocks.filter(b => getSelfCheckState(b.id) === 'practice').length;
+    const dPct = Math.round(((dSecure + dPractice * 0.5) / dTotal) * 100);
+    const secW = (dSecure / dTotal) * 100;
+    const pracW = (dPractice / dTotal) * 100;
+    const isSel = statusDomainFilter === dom.id;
+
+    return `
+      <div class="domain-status-card ${isSel ? 'selected' : ''}" style="--dom-color:${dom.color}"
+           onclick="statusDomainFilter = (statusDomainFilter === '${dom.id}' ? 'all' : '${dom.id}'); renderStatusView();">
+        <div class="dom-card-top">
+          <span class="dom-card-title">${dom.title}</span>
+          <span class="dom-card-pct">${dPct}%</span>
+        </div>
+        <div class="stacked-bar">
+          <div class="bar-seg-secure" style="width:${secW}%"></div>
+          <div class="bar-seg-practice" style="width:${pracW}%"></div>
+        </div>
+        <div class="dom-card-meta">
+          <span>${dSecure} sicher · ${dPractice} in Übung</span>
+          <span>${domBlocks.length} Bausteine</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Themengebiete (Ebene 2) für die gewählten Filter aufbereiten
+  const topics = appData.nodes
+    .filter(n => n.level === 2 && isNodeAllowedByGrade(n))
+    .filter(t => statusDomainFilter === 'all' || getDomainRootId(t, nodeMap) === statusDomainFilter)
+    .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
+
+  const topicGroupsHtml = topics.map(topic => {
+    const kids = allBlocks
+      .filter(b => getAncestors(b.id).has(topic.id))
+      .filter(b => {
+        const st = getSelfCheckState(b.id);
+        if (statusStateFilter === 'open') return st === 'open';
+        if (statusStateFilter === 'practice') return st === 'practice';
+        if (statusStateFilter === 'secure') return st === 'secure';
+        if (statusStateFilter === 'with-content') return hasReadableContent(b);
+        return true;
+      })
+      .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
+
+    if (kids.length === 0) return '';
+
+    const groupSecure = kids.filter(k => getSelfCheckState(k.id) === 'secure').length;
+    const rowsHtml = kids.map(item => {
+      const st = getSelfCheckState(item.id);
+      const isExpanded = expandedCheckIds.has(item.id);
+      const hasContent = hasReadableContent(item);
+
+      const drawerHtml = isExpanded ? `
+        <div class="check-drawer">
+          <div class="selfcheck-prompt-box">
+            <strong>Selbstcheck-Leitfrage:</strong> Kannst du die zentrale Idee, Definition oder Rechenregel zu <em>„${item.title}“</em> ohne Hilfsmittel erklären und an einer Beispielaufgabe anwenden?
+          </div>
+          ${item.text && item.text.trim()
+            ? `<div class="selfcheck-content-box">${formatWikiText(item.text, null)}</div>`
+            : `<div class="selfcheck-content-box" style="color:var(--text-secondary); font-style:italic;">Für diesen Lernbaustein ist im Wissensraum noch kein Erklärtext hinterlegt.</div>`}
+          <div class="check-drawer-actions">
+            <button type="button" class="chip read-more" style="--node-color:${item.color}" onclick="openNodeFromStatus('${item.id}')">Im Wissensraum öffnen ↗</button>
+            ${(item.media || []).length > 0 ? `<button type="button" class="chip ggb" onclick="openNodeReader('${item.id}', 0)">⬡ Medien &amp; GeoGebra (${item.media.length})</button>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="check-item-card" id="status-item-${item.id}" data-state="${st}">
+          <div class="check-item-main">
+            <div class="check-item-info">
+              <span class="grade-tag">${formatGradeBadge(item.minGrade)}</span>
+              <span class="check-item-title">${item.title}</span>
+              ${hasContent
+                ? `<span class="content-badge ready">Inhalt hinterlegt</span>`
+                : `<span class="content-badge open">Noch offen</span>`}
+            </div>
+            <div class="check-item-controls">
+              <button type="button" class="btn-secondary" onclick="toggleSelfCheckDetails('${item.id}')">
+                ${isExpanded ? 'Selbstcheck schließen ▲' : 'Selbstcheck prüfen ▼'}
+              </button>
+              <div class="state-segment" role="group" aria-label="Selbsteinschätzung für ${item.title}">
+                <button type="button" class="state-btn ${st === 'open' ? 'active' : ''}" data-target="open" onclick="setSelfCheckState('${item.id}', 'open')">Offen</button>
+                <button type="button" class="state-btn ${st === 'practice' ? 'active' : ''}" data-target="practice" onclick="setSelfCheckState('${item.id}', 'practice')">In Übung</button>
+                <button type="button" class="state-btn ${st === 'secure' ? 'active' : ''}" data-target="secure" onclick="setSelfCheckState('${item.id}', 'secure')">Sicher</button>
+              </div>
+            </div>
+          </div>
+          ${drawerHtml}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="topic-check-group" style="--grp-color:${topic.color}">
+        <div class="topic-group-header">
+          <div class="topic-group-title-wrap">
+            <span class="topic-dot"></span>
+            <span class="topic-group-title">${topic.title}</span>
+            <span class="grade-tag">${topic.domain || ''} · ${formatGradeBadge(topic.minGrade)}</span>
+          </div>
+          <span class="topic-group-stats">${groupSecure} / ${kids.length} sicher</span>
+        </div>
+        <div class="check-items-list">${rowsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="status-hero">
+      <div class="status-hero-text">
+        <span class="status-eyebrow">Selbstüberprüfung · ${gradeLabelText}</span>
+        <h1>Individueller Ist-Zustand</h1>
+        <p>Prüfe deinen aktuellen Lernstand themenweise anhand der Leitfragen und Kerninhalte. Die Einschätzung gilt direkt für diese Übersicht – ganz ohne Login oder Session-Verwaltung.</p>
+      </div>
+      <div class="status-summary-kpis">
+        <div class="kpi-pill-card">
+          <div class="kpi-pill-val" style="color:var(--accent-sky)">${masteryPct}%</div>
+          <div class="kpi-pill-label">Ist-Stand</div>
+        </div>
+        <div class="kpi-pill-card">
+          <div class="kpi-pill-val" style="color:#2E8555">${secureTotal}</div>
+          <div class="kpi-pill-label">Sicher</div>
+        </div>
+        <div class="kpi-pill-card">
+          <div class="kpi-pill-val" style="color:#D48817">${practiceTotal}</div>
+          <div class="kpi-pill-label">In Übung</div>
+        </div>
+        <div class="kpi-pill-card">
+          <div class="kpi-pill-val" style="color:var(--text-secondary)">${openTotal}</div>
+          <div class="kpi-pill-label">Offen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="domain-status-grid">${domainCardsHtml}</div>
+
+    <div class="status-toolbar">
+      <div class="status-filter-pills">
+        <button type="button" class="filter-pill-btn ${statusStateFilter === 'all' ? 'active' : ''}" onclick="statusStateFilter='all'; renderStatusView();">Alle (${allBlocks.length})</button>
+        <button type="button" class="filter-pill-btn ${statusStateFilter === 'open' ? 'active' : ''}" onclick="statusStateFilter='open'; renderStatusView();">Offen (${openTotal})</button>
+        <button type="button" class="filter-pill-btn ${statusStateFilter === 'practice' ? 'active' : ''}" onclick="statusStateFilter='practice'; renderStatusView();">In Übung (${practiceTotal})</button>
+        <button type="button" class="filter-pill-btn ${statusStateFilter === 'secure' ? 'active' : ''}" onclick="statusStateFilter='secure'; renderStatusView();">Sicher (${secureTotal})</button>
+        <button type="button" class="filter-pill-btn ${statusStateFilter === 'with-content' ? 'active' : ''}" onclick="statusStateFilter='with-content'; renderStatusView();">Mit Erklärtext (${contentFilledTotal})</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        ${statusDomainFilter !== 'all' ? `<button type="button" class="btn-secondary" onclick="statusDomainFilter='all'; renderStatusView();">Alle Gebiete zeigen</button>` : ''}
+        <button type="button" class="btn-ghost" onclick="resetSelfCheckState()">Einschätzung zurücksetzen</button>
+      </div>
+    </div>
+
+    ${topicGroupsHtml || `<div class="topic-check-group"><p style="color:var(--text-secondary);">Keine Lernbausteine für diese Filterauswahl gefunden.</p></div>`}
+  `;
+
+  renderMath(container);
+}
+
+/* =========================================================================
+   STUFENFILTER & NAVIGATION
+   ========================================================================= */
 function setGradeFilter(val) {
   maxGradeFilter = val === 'all' ? null : parseInt(val, 10);
   const wrap = document.getElementById('gradeFilterWrap');
@@ -166,6 +460,7 @@ function setGradeFilter(val) {
         focusOverview();
       }
       renderAll();
+      if (activeAppView === 'ist-zustand') renderStatusView();
       return;
     }
   }
@@ -174,11 +469,13 @@ function setGradeFilter(val) {
     if (dom && !isNodeAllowedByGrade(dom)) {
       focusOverview();
       renderAll();
+      if (activeAppView === 'ist-zustand') renderStatusView();
       return;
     }
   }
 
   renderAll();
+  if (activeAppView === 'ist-zustand') renderStatusView();
   if (maxGradeFilter !== null) {
     showToast(`Stufenfilter: Bis ${val === '11' ? 'EF' : val === '12' ? 'Q1' : val === '13' ? 'Q2' : 'Klasse ' + val}`);
   }
@@ -216,14 +513,14 @@ function buildDomainNav() {
   }
 }
 
-// Kürzt Vorschautexte sauber, ohne mitten in LaTeX-Formeln ($$...$$) oder [[Links]] abzuschneiden
 function createSafePreview(rawText, maxChars) {
   if (!rawText) return { text: '', wasTruncated: false };
   const clean = rawText.trim();
   if (clean.length <= maxChars) return { text: clean, wasTruncated: false };
 
   const protectedRanges = [];
-  const tokenRegex = /(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$|\[\[[^\]]+?\]\])/g;
+  const tokenRegex = /(\$\$[\s\S]*?\$\$|\$[^$
+]+?\$|\[\[[^\]]+?\]\])/g;
   let m;
   while ((m = tokenRegex.exec(clean)) !== null) {
     protectedRanges.push([m.index, m.index + m[0].length]);
@@ -262,7 +559,10 @@ function formatWikiText(rawText, previewLimit = null) {
     }
     return `<strong>${label.trim()}</strong>`;
   });
-  return text.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  return text.split(/
+
++/).map(p => `<p>${p.replace(/
+/g, '<br>')}</p>`).join('');
 }
 
 function renderMath(el) {
@@ -325,12 +625,10 @@ function renderAll() {
       const plainDesc = stripWikiMarkup(n.text || '');
       const shortDesc = plainDesc.length > 138 ? plainDesc.slice(0, 134).trim() + ' …' : plainDesc;
 
-      // Kapitel (Ebene 2) dieses Bandes passend zum Stufenfilter
       const chapters = appData.nodes
         .filter(ch => ch.level === 2 && ch.parentId === n.id && isNodeAllowedByGrade(ch))
         .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
 
-      // Anzahl aller Lernbausteine (Ebene 3+) im Band
       const blockCount = appData.nodes.filter(
         b => b.level >= 3 && getDomainRootId(b, nodeMap) === n.id && isNodeAllowedByGrade(b)
       ).length;
@@ -361,7 +659,7 @@ function renderAll() {
         <h2>${n.title}</h2>
         ${shortDesc ? `<p class="book-desc">${shortDesc}</p>` : ''}
         <div class="book-toc">
-          <div class="book-toc-header">Inhaltsverzeichnis · ${chapters.length} ${chapters.length === 1 ? 'Kapitel' : 'Kapitel'}</div>
+          <div class="book-toc-header">Inhaltsverzeichnis · ${chapters.length} Kapitel</div>
           <div class="book-toc-list">
             ${tocRows || '<div style="font-size:1.6rem; color:var(--text-tertiary);">Keine Kapitel in dieser Stufe</div>'}
           </div>
@@ -433,6 +731,7 @@ function renderAll() {
   drawEdges(nodeMap);
   renderMath(nodesLayer);
   applyVisibilityFilter();
+  if (activeAppView === 'ist-zustand') renderStatusView();
 }
 
 function drawEdges(nodeMap) {
@@ -706,6 +1005,21 @@ function jumpToNode(nodeId) {
     if (wrap) wrap.classList.remove('active-filter');
     renderAll();
   }
+
+  if (activeAppView === 'ist-zustand') {
+    statusDomainFilter = 'all';
+    statusStateFilter = 'all';
+    if (n.level >= 3) expandedCheckIds.add(n.id);
+    renderStatusView();
+    const rowEl = document.getElementById('status-item-' + n.id);
+    if (rowEl) {
+      rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      rowEl.classList.add('highlight-pulse');
+      setTimeout(() => rowEl.classList.remove('highlight-pulse'), 1500);
+    }
+    return;
+  }
+
   if (n.level === 1) {
     selectDomain(n.id, true);
   } else if (n.level === 2) {
@@ -749,9 +1063,7 @@ function stepZoom(factor) {
   zoomAroundScreenPoint(factor, viewport.clientWidth / 2, viewport.clientHeight / 2);
 }
 
-// =========================================================================
 // MAUS- UND TOUCH-NAVIGATION
-// =========================================================================
 viewport.addEventListener('wheel', e => {
   e.preventDefault();
   const factor = e.deltaY < 0 ? 1.12 : 0.89;
@@ -784,7 +1096,6 @@ let lastPinchDist = 0;
 function getTouchDistance(t1, t2) {
   return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 }
-
 function getTouchMidpoint(t1, t2) {
   return { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
 }
@@ -843,8 +1154,6 @@ viewport.addEventListener('touchend', e => {
   }
 });
 
-window.addEventListener('resize', syncInfiniteGrid);
-
 // Search
 function setupSearch() {
   const input = document.getElementById('searchInput');
@@ -865,9 +1174,7 @@ function setupSearch() {
   });
 }
 
-// =========================================================================
-// UNIFIED EDITORIAL READER SHEET (Volltext, Formeln, Medien & Unterthemen)
-// =========================================================================
+// EDITORIAL READER SHEET
 function renderMediaEmbedHtml(m) {
   if (m.type === 'ggb') {
     const ggbId = extractGeoGebraId(m.ggbId || m.url || '');
@@ -887,9 +1194,7 @@ function switchReaderMedia(nodeId, mediaIdx) {
   const n = appData.nodes.find(item => item.id === nodeId);
   if (!n || !n.media || !n.media[mediaIdx]) return;
   const box = document.getElementById('readerEmbedBox');
-  if (box) {
-    box.innerHTML = renderMediaEmbedHtml(n.media[mediaIdx]);
-  }
+  if (box) box.innerHTML = renderMediaEmbedHtml(n.media[mediaIdx]);
   document.querySelectorAll('#readerMediaTabs .chip').forEach((btn, idx) => {
     btn.style.outline = idx === mediaIdx ? '2px solid rgba(24,28,38,0.28)' : 'none';
   });
@@ -914,7 +1219,6 @@ function openNodeReader(nodeId, initialMediaIdx = null) {
   editShortcut.classList.toggle('hidden', !isAdmin);
 
   const sections = [];
-
   if (n.text && n.text.trim()) {
     sections.push(`<div class="reader-prose">${formatWikiText(n.text, null)}</div>`);
   }
@@ -992,9 +1296,7 @@ function extractYouTubeId(url) {
   return m ? m[1] : null;
 }
 
-// =========================================================================
-// PASSWORT-TRESOR
-// =========================================================================
+// PASSWORT-TRESOR & ADMIN-LOGIK
 async function deriveAesKey(password, saltBytes) {
   const enc = new TextEncoder();
   const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -1088,9 +1390,7 @@ async function handleVaultUnlock(e) {
 function exportVaultString() {
   const v = localStorage.getItem(VAULT_STORAGE_KEY);
   if (!v) return;
-  navigator.clipboard.writeText(v).then(() => {
-    showToast('Verschlüsselter Sync-Code kopiert');
-  });
+  navigator.clipboard.writeText(v).then(() => showToast('Verschlüsselter Sync-Code kopiert'));
 }
 
 function importVaultPrompt() {
@@ -1347,11 +1647,8 @@ function saveNodeFromEditor(e) {
     existing.parentId = parentId;
     existing.text = text;
     existing.media = media;
-    if (level === 1) {
-      existing.domain = title;
-    } else if (parentNode) {
-      existing.domain = parentNode.domain;
-    }
+    if (level === 1) existing.domain = title;
+    else if (parentNode) existing.domain = parentNode.domain;
   } else {
     const newId = 'node-' + Date.now();
     appData.titleToId[title] = newId;

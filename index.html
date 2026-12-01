@@ -7,14 +7,27 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
-<body data-zoom="macro">
+<body data-zoom="macro" data-view="wissensraum">
 
   <header class="hud-top">
-    <div class="brand" onclick="focusOverview()" title="Zur Gesamtübersicht (Bücherregal)">
+    <div class="brand" onclick="handleBrandClick()" title="Zur Gesamtübersicht">
       <span class="brand-dot" id="brandDot"></span>
       <span>Mathe-Wissensraum</span>
+    </div>
+
+    <!-- Elegante Umschaltfunktion zwischen Wissensraum und Ist-Zustand -->
+    <div class="view-switcher" role="tablist" aria-label="Ansicht wechseln">
+      <div class="view-switch-glider" id="viewSwitchGlider"></div>
+      <button type="button" class="view-switch-btn active" id="btnViewWissensraum" role="tab" aria-selected="true" onclick="switchAppView('wissensraum')">
+        <span class="view-switch-icon" aria-hidden="true">❖</span>
+        <span>Wissensraum</span>
+      </button>
+      <button type="button" class="view-switch-btn" id="btnViewIstZustand" role="tab" aria-selected="false" onclick="switchAppView('ist-zustand')">
+        <span class="view-switch-icon" aria-hidden="true">◎</span>
+        <span>Ist-Zustand</span>
+      </button>
     </div>
 
     <div class="search-wrap">
@@ -43,7 +56,7 @@
     </div>
 
     <div class="hud-actions">
-      <span id="zoom-indicator" class="zoom-pill">Übersicht</span>
+      <span id="zoom-indicator" class="zoom-pill">Bücherübersicht</span>
       <button id="adminLoginBtn" class="admin-btn" onclick="openAdminAuth()">Admin</button>
     </div>
   </header>
@@ -64,6 +77,7 @@
     </div>
   </div>
 
+  <!-- Ansicht 1: Interaktiver Wissensraum -->
   <main id="viewport">
     <div id="world">
       <svg id="edges"></svg>
@@ -71,11 +85,16 @@
     </div>
   </main>
 
-  <div class="zoom-controls">
+  <div class="zoom-controls" id="zoomControls">
     <button onclick="stepZoom(1.22)" title="Vergrößern">+</button>
     <button onclick="stepZoom(0.82)" title="Verkleinern">&minus;</button>
     <button onclick="focusOverview()" title="Gesamtübersicht">&#8962;</button>
   </div>
+
+  <!-- Ansicht 2: Selbstüberprüfende Darstellung über den individuellen Ist-Zustand -->
+  <section id="statusView" class="status-view hidden" aria-label="Selbstüberprüfung und Ist-Zustand">
+    <div class="status-container" id="statusContainer"></div>
+  </section>
 
   <!-- Editorial Reader & Medien Sheet -->
   <div id="mediaModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('mediaModal')">
@@ -213,6 +232,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
