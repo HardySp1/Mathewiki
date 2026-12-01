@@ -199,11 +199,11 @@
       "text": "Zahlenbereiche, Terme, Gleichungen & Rechengesetze",
       "x": -1150,
       "y": -820,
-      "color": "#2B6CB0",
+      "color": "#64B5F6",
       "media": [],
       "depth": 1,
       "minGrade": 5,
-      "parentColor": "#2B6CB0"
+      "parentColor": "#64B5F6"
     },
     {
       "id": "grundrechenarten-und-gesetze",
@@ -211,14 +211,14 @@
       "parentId": "arithmetik-algebra",
       "domain": "Algebra",
       "title": "Grundrechenarten und Gesetze",
-      "text": "Die Grundrechenarten umfassen [[Addition]] $(+)$, [[Subtraktion]] $(-)$, [[Multiplikation]] $(\\cdot)$ und [[Division]] $(:)$ oder $(/ )$. Diese werden auf alle [[Zahlenbereiche]] angewendet.",
+      "text": "Die Grundrechenarten umfassen [[Addition]] $$(+)$$, [[Subtraktion]] $$(-)$$, [[Multiplikation]] $$(\\cdot)$$ und [[Division]] $$(:)$$ oder $$(/ )$$. Diese werden auf alle [[Zahlenbereiche]] angewendet.",
       "x": -1365,
       "y": -935,
-      "color": "#3A7BD5",
+      "color": "#799CF2",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#2B6CB0"
+      "parentColor": "#64B5F6"
     },
     {
       "id": "addition",
@@ -227,13 +227,13 @@
       "domain": "Algebra",
       "title": "Addition",
       "text": "",
-      "x": -2149,
-      "y": -1139,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -1758,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "assoziativgesetz",
@@ -241,14 +241,14 @@
       "parentId": "grundrechenarten-und-gesetze",
       "domain": "Algebra",
       "title": "Assoziativgesetz",
-      "text": "Assoziativgesetz (Verbindungsgesetz): \n\nDie Gruppierung der Operanden ändert das Ergebnis bei Addition und Multiplikation nicht. \n\nFür Addition: $(a + b) + c = a + (b + c)$ \n\nFür Multiplikation: $(a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)$.",
-      "x": -1779,
-      "y": -1404,
-      "color": "#5271D6",
+      "text": "Assoziativgesetz (Verbindungsgesetz): \n\nDie Gruppierung der Operanden ändert das Ergebnis bei Addition und Multiplikation nicht. \n\nFür Addition: $$(a + b) + c = a + (b + c)$$ \n\nFür Multiplikation: $$(a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)$$.",
+      "x": -980,
+      "y": -1522,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "distributivgesetz",
@@ -257,13 +257,13 @@
       "domain": "Algebra",
       "title": "Distributivgesetz",
       "text": "Distributivgesetz (Verteilungsgesetz): \n\nEs verbindet Multiplikation und Addition/Subtraktion. $$a \\cdot (b + c) = a \\cdot b + a \\cdot c$$.",
-      "x": -1339,
-      "y": -1428,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -1288,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "division",
@@ -272,13 +272,13 @@
       "domain": "Algebra",
       "title": "Division",
       "text": "",
-      "x": -889,
-      "y": -1250,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -1052,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "kommutativgesetz",
@@ -286,14 +286,14 @@
       "parentId": "grundrechenarten-und-gesetze",
       "domain": "Algebra",
       "title": "Kommutativgesetz",
-      "text": "Kommutativgesetz (Vertauschungsgesetz):\n\nDie Reihenfolge der Operanden ändert das Ergebnis bei Addition und Multiplikation nicht.\n\nFür Addition: $a + b = b + a$ \n\nFür Multiplikation: $a \\cdot b = b \\cdot a$",
-      "x": -725,
-      "y": -888,
-      "color": "#5271D6",
+      "text": "Kommutativgesetz (Vertauschungsgesetz):\n\nDie Reihenfolge der Operanden ändert das Ergebnis bei Addition und Multiplikation nicht.\n\nFür Addition: $$a + b = b + a$$ \n\nFür Multiplikation: $$a \\cdot b = b \\cdot a$$",
+      "x": -980,
+      "y": -818,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "multiplikation",
@@ -302,13 +302,13 @@
       "domain": "Algebra",
       "title": "Multiplikation",
       "text": "",
-      "x": -1229,
-      "y": -500,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -582,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "schriftliche-division",
@@ -317,13 +317,13 @@
       "domain": "Algebra",
       "title": "Schriftliche Division",
       "text": "",
-      "x": -1855,
-      "y": -571,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -348,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "subtraktion",
@@ -332,13 +332,13 @@
       "domain": "Algebra",
       "title": "Subtraktion",
       "text": "",
-      "x": -2077,
-      "y": -877,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -112,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "potenzen-wurzeln-logarithmen",
@@ -349,11 +349,11 @@
       "text": "",
       "x": -935,
       "y": -935,
-      "color": "#3A7BD5",
+      "color": "#799CF2",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#2B6CB0"
+      "parentColor": "#64B5F6"
     },
     {
       "id": "logarithmieren-als-umkehrung-des-potenzierens",
@@ -362,13 +362,13 @@
       "domain": "Algebra",
       "title": "Logarithmieren als Umkehrung des Potenzierens",
       "text": "",
-      "x": -1006,
-      "y": -454,
-      "color": "#5271D6",
+      "x": -550,
+      "y": -348,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "potenzgesetze",
@@ -377,13 +377,13 @@
       "domain": "Algebra",
       "title": "Potenzgesetze",
       "text": "",
-      "x": -408,
-      "y": -627,
-      "color": "#5271D6",
+      "x": -550,
+      "y": -582,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "potenzschreibweise",
@@ -392,13 +392,13 @@
       "domain": "Algebra",
       "title": "Potenzschreibweise",
       "text": "",
-      "x": -1606,
-      "y": -900,
-      "color": "#5271D6",
+      "x": -550,
+      "y": -1522,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "radizieren-als-umkehrung-des-potenzierens",
@@ -407,13 +407,13 @@
       "domain": "Algebra",
       "title": "Radizieren als Umkehrung des Potenzierens",
       "text": "",
-      "x": -592,
-      "y": -1372,
-      "color": "#5271D6",
+      "x": -550,
+      "y": -1052,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "wurzelgesetze",
@@ -422,13 +422,13 @@
       "domain": "Algebra",
       "title": "Wurzelgesetze",
       "text": "",
-      "x": -273,
-      "y": -1049,
-      "color": "#5271D6",
+      "x": -550,
+      "y": -818,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "zehnerpotenzschreibweise",
@@ -437,13 +437,13 @@
       "domain": "Algebra",
       "title": "Zehnerpotenzschreibweise",
       "text": "",
-      "x": -1311,
-      "y": -1359,
-      "color": "#5271D6",
+      "x": -550,
+      "y": -1288,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "terme-und-gleichungen",
@@ -454,11 +454,11 @@
       "text": "",
       "x": -1365,
       "y": -705,
-      "color": "#3A7BD5",
+      "color": "#799CF2",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#2B6CB0"
+      "parentColor": "#64B5F6"
     },
     {
       "id": "biquadratische-gleichungen",
@@ -467,13 +467,13 @@
       "domain": "Algebra",
       "title": "Biquadratische Gleichungen",
       "text": "",
-      "x": -2045,
-      "y": -382,
-      "color": "#5271D6",
+      "x": -980,
+      "y": 0,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "bruchterme",
@@ -482,13 +482,13 @@
       "domain": "Algebra",
       "title": "Bruchterme",
       "text": "",
-      "x": -650,
-      "y": -570,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -705,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "exponentialgleichungen",
@@ -496,14 +496,14 @@
       "parentId": "terme-und-gleichungen",
       "domain": "Algebra",
       "title": "Exponentialgleichungen",
-      "text": "Gleichungen, bei denen die Variable im Exponenten steht, z.B. $b^x = c$. Lösungsverfahren umfassen systematisches Probieren oder Logarithmieren.",
-      "x": -2124,
-      "y": -711,
-      "color": "#5271D6",
+      "text": "Gleichungen, bei denen die Variable im Exponenten steht, z.B. $$b^x = c$$. Lösungsverfahren umfassen systematisches Probieren oder Logarithmieren.",
+      "x": -980,
+      "y": 235,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "lineare-gleichungen",
@@ -512,13 +512,13 @@
       "domain": "Algebra",
       "title": "Lineare Gleichungen",
       "text": "",
-      "x": -1655,
-      "y": -1211,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -1410,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "lineare-gleichungssysteme",
@@ -527,13 +527,13 @@
       "domain": "Algebra",
       "title": "Lineare Gleichungssysteme",
       "text": "",
-      "x": -959,
-      "y": -239,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -470,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "quadratische-gleichungen",
@@ -542,13 +542,13 @@
       "domain": "Algebra",
       "title": "Quadratische Gleichungen",
       "text": "",
-      "x": -1590,
-      "y": -275,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -235,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "rechenterme",
@@ -557,13 +557,13 @@
       "domain": "Algebra",
       "title": "Rechenterme",
       "text": "",
-      "x": -2081,
-      "y": -1074,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -1645,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "termumformung",
@@ -572,13 +572,13 @@
       "domain": "Algebra",
       "title": "Termumformung",
       "text": "Das Umgestalten von Termen unter Beachtung mathematischer Regeln, um sie zu vereinfachen oder in eine andere Form zu bringen. Dies gilt auch für [[Bruchterme]].",
-      "x": -1190,
-      "y": -1212,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -1175,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "variablen",
@@ -587,13 +587,13 @@
       "domain": "Algebra",
       "title": "Variablen",
       "text": "Symbole, die verschiedene Bedeutungen annehmen können, wie z.B. Veränderliche zur Beschreibung von Zuordnungen, Platzhalter in Termen oder Rechengesetzen, oder Unbekannte in Gleichungen und Gleichungssystemen.",
-      "x": -797,
-      "y": -997,
-      "color": "#5271D6",
+      "x": -980,
+      "y": -940,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "zahlenbereiche",
@@ -602,73 +602,73 @@
       "domain": "Algebra",
       "title": "Zahlenbereiche",
       "text": "Zahlenbereiche sind Mengen von Zahlen mit spezifischen Eigenschaften. Das Verständnis dieser Bereiche ist fundamental für die Arithmetik und Algebra.",
-      "x": -952,
-      "y": -709,
-      "color": "#3A7BD5",
+      "x": -935,
+      "y": -705,
+      "color": "#799CF2",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#2B6CB0"
+      "parentColor": "#64B5F6"
     },
     {
       "id": "ganze-zahlen",
       "level": 3,
       "parentId": "zahlenbereiche",
       "domain": "Algebra",
-      "title": "Ganze Zahlen $\\mathbb{Z}$",
-      "text": "Sie erweitern die natürlichen Zahlen um deren Negative und die Null, z.B. ($\\ldots$ , -2, -1, 0, 1, 2, $\\ldots$ ). Sie werden zur Beschreibung von Zuständen und Veränderungen in Sachzusammenhängen genutzt.",
-      "x": -531,
-      "y": -144,
-      "color": "#5271D6",
+      "title": "Ganze Zahlen",
+      "text": "Ganze Zahlen $$\\mathbb{Z}$$: \n\nSie erweitern die natürlichen Zahlen um deren Negative und die Null, z.B. ($$\\ldots$$ , -2, -1, 0, 1, 2, $$\\ldots$$ ). Sie werden zur Beschreibung von Zuständen und Veränderungen in Sachzusammenhängen genutzt.",
+      "x": -550,
+      "y": -1058,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "natuerliche-zahlen",
       "level": 3,
       "parentId": "zahlenbereiche",
       "domain": "Algebra",
-      "title": "Natürliche Zahlen $\\mathbb{N}$",
-      "text": "Dies sind die Zahlen, die wir zum Zählen verwenden, z.B. (1, 2, 3, $\\ldots$) (manchmal auch (0) eingeschlossen). Sie bilden die Basis des Zahlenverständnisses und des Rechnens.",
-      "x": -659,
-      "y": -428,
-      "color": "#5271D6",
+      "title": "Natürliche Zahlen",
+      "text": "Natürliche Zahlen $$\\mathbb{N}$$: \n\nDies sind die Zahlen, die wir zum Zählen verwenden, z.B. (1, 2, 3, $$\\ldots$$) (manchmal auch (0) eingeschlossen). Sie bilden die Basis des Zahlenverständnisses und des Rechnens.",
+      "x": -550,
+      "y": -822,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "rationale-zahlen",
       "level": 3,
       "parentId": "zahlenbereiche",
       "domain": "Algebra",
-      "title": "Rationale Zahlen $\\mathbb{Q}$",
-      "text": "Diese Zahlen können als Bruch $\\frac{p}{q}$ dargestellt werden, wobei $p$ eine ganze Zahl und $q$ eine natürliche Zahl ist ($q \\neq 0$). Dazu gehören endliche und periodische Dezimalzahlen.",
-      "x": -452,
-      "y": 176,
-      "color": "#5271D6",
+      "title": "Rationale Zahlen",
+      "text": "Rationale Zahlen $$\\mathbb{Q}$$:\n\nDiese Zahlen können als Bruch $$\\frac{p}{q}$$ dargestellt werden, wobei $$p$$ eine ganze Zahl und $$q$$ eine natürliche Zahl ist ($$q \\neq 0$$). Dazu gehören endliche und periodische Dezimalzahlen.",
+      "x": -550,
+      "y": -588,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "reelle-zahlen",
       "level": 3,
       "parentId": "zahlenbereiche",
       "domain": "Algebra",
-      "title": "Reelle Zahlen $\\mathbb{R}$",
-      "text": "Dies ist eine umfassende Menge, die sowohl rationale als auch irrationale Zahlen beinhaltet. Irrationale Zahlen sind Zahlen, die nicht als Bruch dargestellt werden können, wie z.B. $\\pi$ oder $\\sqrt{2}$. Die Unterscheidung von rationalen und irrationalen Zahlen ist ein wichtiges Konzept.",
-      "x": -394,
-      "y": 482,
-      "color": "#5271D6",
+      "title": "Reelle Zahlen",
+      "text": "Reelle Zahlen $$\\mathbb{R}$$: \n\nDies ist eine umfassende Menge, die sowohl rationale als auch irrationale Zahlen beinhaltet. Irrationale Zahlen sind Zahlen, die nicht als Bruch dargestellt werden können, wie z.B. $$\\pi$$ oder $$\\sqrt{2}$$. Die Unterscheidung von rationalen und irrationalen Zahlen ist ein wichtiges Konzept.",
+      "x": -550,
+      "y": -352,
+      "color": "#9586E8",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#3A7BD5"
+      "parentColor": "#799CF2"
     },
     {
       "id": "geometrie",
@@ -681,11 +681,11 @@
       "text": "Die Geometrie ist die Lehre von Formen, Figuren, Größen und räumlichen Beziehungen. Sie untersucht Eigenschaften von [[Punkten|Punkt]], [[Geraden|Gerade]], Flächen bzw. [[Ebenen|Ebene]] und Körpern sowie deren [[Lagebeziehung|Beziehungen]] zueinander.",
       "x": 1150,
       "y": -820,
-      "color": "#1D8A74",
+      "color": "#5AC8B0",
       "media": [],
       "depth": 1,
       "minGrade": 5,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "abbildungen",
@@ -696,11 +696,11 @@
       "text": "",
       "x": 720,
       "y": -1050,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "spiegelung-an-ebenen",
@@ -709,13 +709,13 @@
       "domain": "Geometrie",
       "title": "Spiegelung an Ebenen",
       "text": "",
-      "x": 748,
-      "y": -709,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -815,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "verschiebungen-drehungen-punkt-und-achsenspiegelung",
@@ -724,13 +724,13 @@
       "domain": "Geometrie",
       "title": "Verschiebungen, Drehungen, Punkt- und Achsenspiegelung",
       "text": "",
-      "x": 208,
-      "y": -1194,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -1285,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "zentrische-streckung-aehnlichkeit",
@@ -739,13 +739,13 @@
       "domain": "Geometrie",
       "title": "Zentrische Streckung, Ähnlichkeit",
       "text": "",
-      "x": 1202,
-      "y": -1213,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -1050,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "analytische-geometrie-und-lineare-algebra",
@@ -756,11 +756,11 @@
       "text": "",
       "x": 1150,
       "y": -590,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 11,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "ebenen-in-parameterform-koordinatenform-normalenform",
@@ -769,13 +769,13 @@
       "domain": "Geometrie",
       "title": "Ebenen in Parameterform, Koordinatenform, Normalenform",
       "text": "",
-      "x": 1832,
-      "y": -570,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -590,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "eigenschaften-von-vektoren-laenge-kollinearitaet",
@@ -784,13 +784,13 @@
       "domain": "Geometrie",
       "title": "Eigenschaften von Vektoren (Länge, Kollinearität)",
       "text": "",
-      "x": 202,
-      "y": -690,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1530,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "geraden-und-strecken-in-parameterform",
@@ -799,13 +799,13 @@
       "domain": "Geometrie",
       "title": "Geraden und Strecken in Parameterform",
       "text": "",
-      "x": 587,
-      "y": -917,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1295,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "koordinatisierungen-des-raumes-punkte-ortsvektoren-vektoren",
@@ -814,13 +814,13 @@
       "domain": "Geometrie",
       "title": "Koordinatisierungen des Raumes (Punkte, Ortsvektoren, Vektoren)",
       "text": "",
-      "x": 1068,
-      "y": -943,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1060,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "lineare-gleichungssysteme-im-zusammenhang-mit-lagebeziehungen",
@@ -829,13 +829,13 @@
       "domain": "Geometrie",
       "title": "Lineare Gleichungssysteme im Zusammenhang mit Lagebeziehungen",
       "text": "",
-      "x": 1736,
-      "y": -239,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -355,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "schnittpunkte-geraden-und-ebenen",
@@ -844,13 +844,13 @@
       "domain": "Geometrie",
       "title": "Schnittpunkte (Geraden und Ebenen)",
       "text": "",
-      "x": 1262,
-      "y": -115,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -120,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "schnittwinkel-geraden-geraden-und-ebenen-ebenen",
@@ -859,13 +859,13 @@
       "domain": "Geometrie",
       "title": "Schnittwinkel (Geraden, Geraden und Ebenen, Ebenen)",
       "text": "",
-      "x": 714,
-      "y": -144,
-      "color": "#359E74",
+      "x": 1535,
+      "y": 115,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "skalarprodukt-geometrische-deutung-berechnung",
@@ -874,13 +874,13 @@
       "domain": "Geometrie",
       "title": "Skalarprodukt (geometrische Deutung, Berechnung)",
       "text": "",
-      "x": 265,
-      "y": -370,
-      "color": "#359E74",
+      "x": 1535,
+      "y": 350,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "vektoroperationen-addition-multiplikation-mit-einem-skalar",
@@ -889,13 +889,13 @@
       "domain": "Geometrie",
       "title": "Vektoroperationen (Addition, Multiplikation mit einem Skalar)",
       "text": "",
-      "x": 1612,
-      "y": -890,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -825,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "ebene-figuren",
@@ -906,11 +906,11 @@
       "text": "",
       "x": 1150,
       "y": -1050,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "dreiecke",
@@ -919,13 +919,13 @@
       "domain": "Geometrie",
       "title": "Dreiecke",
       "text": "",
-      "x": 1418,
-      "y": -534,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -698,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "gerade",
@@ -933,14 +933,14 @@
       "parentId": "ebene-figuren",
       "domain": "Geometrie",
       "title": "Gerade",
-      "text": "Eine Gerade beschreibt eine unendlich lange Linie, die auf ihrem Weg keine Krümmung hat.\nIn der Regel werden Geraden durch Kleinbuchstaben ($g, h, ...$) gekennzeichnet.",
-      "x": 316,
-      "y": -1353,
-      "color": "#359E74",
+      "text": "Eine Gerade beschreibt eine unendlich lange Linie, die auf ihrem Weg keine Krümmung hat.\nIn der Regel werden Geraden durch Kleinbuchstaben ($$g, h, ...$$) gekennzeichnet.",
+      "x": 1535,
+      "y": -2108,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "kartesisches-koordinatensystem",
@@ -949,13 +949,13 @@
       "domain": "Geometrie",
       "title": "kartesisches Koordinatensystem",
       "text": "",
-      "x": 815,
-      "y": -1542,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1872,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "kreise",
@@ -964,13 +964,13 @@
       "domain": "Geometrie",
       "title": "Kreise",
       "text": "",
-      "x": 934,
-      "y": -546,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -462,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "strecke",
@@ -979,13 +979,13 @@
       "domain": "Geometrie",
       "title": "Strecke",
       "text": "",
-      "x": 1298,
-      "y": -1546,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1638,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "tangenten",
@@ -994,13 +994,13 @@
       "domain": "Geometrie",
       "title": "Tangenten",
       "text": "",
-      "x": 340,
-      "y": -1043,
-      "color": "#359E74",
+      "x": 1535,
+      "y": 8,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "umfang-und-flaecheninhalt",
@@ -1009,13 +1009,13 @@
       "domain": "Geometrie",
       "title": "Umfang und Flächeninhalt",
       "text": "",
-      "x": 1722,
-      "y": -1400,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1402,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "vierecke",
@@ -1024,13 +1024,13 @@
       "domain": "Geometrie",
       "title": "Vierecke",
       "text": "",
-      "x": 1863,
-      "y": -1055,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1168,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "winkel",
@@ -1039,13 +1039,13 @@
       "domain": "Geometrie",
       "title": "Winkel",
       "text": "",
-      "x": 550,
-      "y": -787,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -228,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "zerlegungs-und-ergaenzungsstrategien-zur-flaechenbestimmung",
@@ -1054,13 +1054,13 @@
       "domain": "Geometrie",
       "title": "Zerlegungs- und Ergänzungsstrategien zur Flächenbestimmung",
       "text": "",
-      "x": 1801,
-      "y": -699,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -932,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "geometrische-saetze-und-trigonometrie",
@@ -1071,11 +1071,11 @@
       "text": "",
       "x": 1580,
       "y": -820,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 7,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "innen-aussen-und-basiswinkelsatz-im-dreieck",
@@ -1084,13 +1084,13 @@
       "domain": "Geometrie",
       "title": "Innen-, Außen,- und Basiswinkelsatz im Dreieck",
       "text": "",
-      "x": 993,
-      "y": -1017,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -1760,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "kongruenzsaetze",
@@ -1099,13 +1099,13 @@
       "domain": "Geometrie",
       "title": "Kongruenzsätze",
       "text": "",
-      "x": 1358,
-      "y": -1174,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -1525,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "kosinus",
@@ -1114,13 +1114,13 @@
       "domain": "Geometrie",
       "title": "Kosinus",
       "text": "",
-      "x": 1902,
-      "y": -466,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -585,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "kosinussatz",
@@ -1129,13 +1129,13 @@
       "domain": "Geometrie",
       "title": "Kosinussatz",
       "text": "",
-      "x": 1437,
-      "y": -448,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -350,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "neben-scheitel-stufen-und-wechselwinkelsatz",
@@ -1144,13 +1144,13 @@
       "domain": "Geometrie",
       "title": "Neben-, Scheitel-, Stufen- und Wechselwinkelsatz",
       "text": "",
-      "x": 1806,
-      "y": -1189,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -1290,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "satz-des-pythagoras",
@@ -1159,13 +1159,13 @@
       "domain": "Geometrie",
       "title": "Satz des Pythagoras",
       "text": "",
-      "x": 2221,
-      "y": -631,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -820,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "satz-des-thales",
@@ -1174,13 +1174,13 @@
       "domain": "Geometrie",
       "title": "Satz des Thales",
       "text": "",
-      "x": 2137,
-      "y": -947,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -1055,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "sinus",
@@ -1189,13 +1189,13 @@
       "domain": "Geometrie",
       "title": "Sinus",
       "text": "",
-      "x": 1063,
-      "y": -571,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -115,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "tangens",
@@ -1204,13 +1204,13 @@
       "domain": "Geometrie",
       "title": "Tangens",
       "text": "",
-      "x": 881,
-      "y": -791,
-      "color": "#359E74",
+      "x": 1965,
+      "y": 120,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "grundlegende-definitionen",
@@ -1221,11 +1221,11 @@
       "text": "Hier finden sich Definitionen (Axiome) auf denen wir unsere Geometrie aufbauen. Alle anderen Beschreibungen und Erklärungen basieren auf diesen Grundlagen.",
       "x": 1580,
       "y": -1050,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "beziehungen",
@@ -1234,13 +1234,13 @@
       "domain": "Geometrie",
       "title": "Beziehungen",
       "text": "[[Punkte]], [[Geraden]] und [[Ebenen]] können durch folgende Beziehungen näher beschrieben oder verglichen werden. \n\n1. Inzidenz: \nDie Inzidenz bezeichnet ein Beinhalten von einem in einem anderen höher-dimensionalen Objekt. (Ein Punkt liegt in einer Geraden $$A \\in g$$.  Eine Gerade liegt in einer Ebene $$g \\in E)$$\n\n2. Anordnung:\nEine Gerade setzt sich aus einer konsistenten Reihenfolge von Punkten zusammen. Diese Reihenfolge ermöglicht eine Betrachtung zwischen zwei Punkten. (Punkt $$B$$ liegt zwischen Punkt $$A$$ und $$C$$)\n\n3. Kongruenz:\nStrecken oder Winkel können den gleichen Betrag besitzen. ($$\\overline{AB} \\cong \\overline{CD}$$ , $$\\alpha \\cong \\beta$$)",
-      "x": 952,
-      "y": -1336,
-      "color": "#359E74",
+      "x": 1964,
+      "y": -1387,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "ebene",
@@ -1249,13 +1249,13 @@
       "domain": "Geometrie",
       "title": "Ebene",
       "text": "Eine Ebene beschreibt eine Fläche die in seiner Ausrichtung keine Krümmung hat und eine unendliche Ausdehnung erlaubt. Ebenen werden, genauso wie Punkte, durch Großbuchstaben ($E, F, ...$) gekennzeichnet",
-      "x": 2215,
-      "y": -1334,
-      "color": "#359E74",
+      "x": 1965,
+      "y": -1050,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "punkt",
@@ -1264,13 +1264,13 @@
       "domain": "Geometrie",
       "title": "Punkt",
       "text": "Ein Punkt beschreibt einen Ort ohne dabei eine Ausdehnung im Raum zu haben. Punkte werden durch Großbuchstaben ($A,B,C,...$) gekennzeichnet.",
-      "x": 1605,
-      "y": -538,
-      "color": "#359E74",
+      "x": 1956,
+      "y": -700,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "koerper",
@@ -1281,11 +1281,11 @@
       "text": "",
       "x": 720,
       "y": -820,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "kegel",
@@ -1294,13 +1294,13 @@
       "domain": "Geometrie",
       "title": "Kegel",
       "text": "",
-      "x": 1300,
-      "y": -508,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -585,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "kugel",
@@ -1309,13 +1309,13 @@
       "domain": "Geometrie",
       "title": "Kugel",
       "text": "",
-      "x": 800,
-      "y": -407,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -350,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "oberflaecheninhalt-und-volumen",
@@ -1324,13 +1324,13 @@
       "domain": "Geometrie",
       "title": "Oberflächeninhalt und Volumen",
       "text": "",
-      "x": 100,
-      "y": -976,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -1760,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "prinzip-von-cavalieri",
@@ -1339,13 +1339,13 @@
       "domain": "Geometrie",
       "title": "Prinzip von Cavalieri",
       "text": "",
-      "x": 8,
-      "y": -724,
-      "color": "#359E74",
+      "x": 1105,
+      "y": 120,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "prismen",
@@ -1354,13 +1354,13 @@
       "domain": "Geometrie",
       "title": "Prismen",
       "text": "",
-      "x": 1322,
-      "y": -1012,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -1055,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "pyramide",
@@ -1369,13 +1369,13 @@
       "domain": "Geometrie",
       "title": "Pyramide",
       "text": "",
-      "x": 239,
-      "y": -440,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -115,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "quader",
@@ -1384,13 +1384,13 @@
       "domain": "Geometrie",
       "title": "Quader",
       "text": "",
-      "x": 415,
-      "y": -1164,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -1525,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "schraegbilder-und-netze",
@@ -1399,13 +1399,13 @@
       "domain": "Geometrie",
       "title": "Schrägbilder und Netze",
       "text": "",
-      "x": 923,
-      "y": -1163,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -1290,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "zylinder",
@@ -1414,13 +1414,13 @@
       "domain": "Geometrie",
       "title": "Zylinder",
       "text": "",
-      "x": 1379,
-      "y": -786,
-      "color": "#359E74",
+      "x": 1105,
+      "y": -820,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "lagebeziehung-und-symmetrie",
@@ -1429,13 +1429,13 @@
       "domain": "Geometrie",
       "title": "Lagebeziehung und Symmetrie",
       "text": "",
-      "x": 1149,
+      "x": 1150,
       "y": -820,
-      "color": "#26967D",
+      "color": "#6CC490",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#1D8A74"
+      "parentColor": "#5AC8B0"
     },
     {
       "id": "abstaende-zwischen-punkt-gerade-und-ebene",
@@ -1444,13 +1444,13 @@
       "domain": "Geometrie",
       "title": "Abstände zwischen Punkt, Gerade und Ebene",
       "text": "",
-      "x": 564,
-      "y": -612,
-      "color": "#359E74",
+      "x": 1535,
+      "y": 2,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "achsensymmetrie",
@@ -1459,13 +1459,13 @@
       "domain": "Geometrie",
       "title": "Achsensymmetrie",
       "text": "",
-      "x": 527,
-      "y": -868,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1642,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "lagebeziehung-ebene-gerade",
@@ -1474,13 +1474,13 @@
       "domain": "Geometrie",
       "title": "Lagebeziehung Ebene - Gerade",
       "text": "",
-      "x": 1340,
-      "y": -449,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -468,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "lagebeziehung-von-ebenen",
@@ -1489,13 +1489,13 @@
       "domain": "Geometrie",
       "title": "Lagebeziehung von Ebenen",
       "text": "",
-      "x": 902,
-      "y": -437,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -232,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "lagebeziehung-von-geraden",
@@ -1504,13 +1504,13 @@
       "domain": "Geometrie",
       "title": "Lagebeziehung von Geraden",
       "text": "",
-      "x": 1687,
-      "y": -593,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -702,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "orthogonolaitaet",
@@ -1519,13 +1519,13 @@
       "domain": "Geometrie",
       "title": "Orthogonolaität",
       "text": "",
-      "x": 908,
-      "y": -1108,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1408,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "parallelitaet",
@@ -1534,13 +1534,13 @@
       "domain": "Geometrie",
       "title": "Parallelität",
       "text": "",
-      "x": 1474,
-      "y": -1112,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -1172,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "punktsymmetrie",
@@ -1549,13 +1549,13 @@
       "domain": "Geometrie",
       "title": "Punktsymmetrie",
       "text": "",
-      "x": 1699,
-      "y": -845,
-      "color": "#359E74",
+      "x": 1535,
+      "y": -938,
+      "color": "#88BE74",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#26967D"
+      "parentColor": "#6CC490"
     },
     {
       "id": "analysis",
@@ -1568,11 +1568,11 @@
       "text": "Die Analysis umfasst die Untersuchung von Funktionen mittels Differenzial- und Integralrechnung. Wichtige Themen sind Grenzwerte, Ableitungen zur Bestimmung von Extrem- und Wendepunkten sowie Integrale zur Flächen- und Volumenberechnung. Sie findet Anwendung in der Untersuchung von Polynom-, Exponential- und trigonometrischen Funktionen.",
       "x": -1150,
       "y": 820,
-      "color": "#C97A16",
+      "color": "#F2C95C",
       "media": [],
       "depth": 1,
       "minGrade": 7,
-      "parentColor": "#C97A16"
+      "parentColor": "#F2C95C"
     },
     {
       "id": "differentialrechnung",
@@ -1583,7 +1583,7 @@
       "text": "Die Differentialrechnung beschreibt grundsätzlich eine lokale Veränderung einer definierten Funktion und wird in der Regel unter Verwendung der Ableitung durchgeführt. Diese lokale Änderung wird allgemein durch den sogenannten [[Differentialquotient]] beschrieben. Desweiteren stellt die Differentialrechnung das Gegenstück zur Integralrechnung dar.",
       "x": -1365,
       "y": 935,
-      "color": "#D4732A",
+      "color": "#F0A65A",
       "media": [
         {
           "type": "ggb",
@@ -1593,7 +1593,7 @@
       ],
       "depth": 2,
       "minGrade": 11,
-      "parentColor": "#C97A16"
+      "parentColor": "#F2C95C"
     },
     {
       "id": "ableitungsregeln-potenz-summen-faktorregel",
@@ -1602,13 +1602,13 @@
       "domain": "Analysis",
       "title": "Ableitungsregeln (Potenz-, Summen-, Faktorregel)",
       "text": "",
-      "x": -2004,
-      "y": 475,
-      "color": "#D66144",
+      "x": -980,
+      "y": -358,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "differentialquotient",
@@ -1617,13 +1617,13 @@
       "domain": "Analysis",
       "title": "Differentialquotient",
       "text": "Der Differentialquotient beschreibt analog zu der schon bekannten linearen Steigung zwischen zwei Punkten A und B eine Steigung in genau einem Punkt P. Diese Transferleistung wird über eine Grenzwertbetrachtung in Abhängigkeit des Abstands $$h$$ zwischen den arbiträr gewählten Punkten A und B geliefert. Der Gedanke ist nun, diesen Abstand so gering wie möglich, und schlussendlich 0 werden zu lassen, sodass eine Betrachtung der Änderungsrate in einem und nicht mehr zwei Punkten entsteht.",
-      "x": -1599,
-      "y": 353,
-      "color": "#D66144",
+      "x": -980,
+      "y": -122,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "extrempunkte",
@@ -1632,13 +1632,13 @@
       "domain": "Analysis",
       "title": "Extrempunkte",
       "text": "",
-      "x": -1165,
-      "y": 346,
-      "color": "#D66144",
+      "x": -980,
+      "y": 112,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "funktionsscharen",
@@ -1647,13 +1647,13 @@
       "domain": "Analysis",
       "title": "Funktionsscharen",
       "text": "",
-      "x": -2144,
-      "y": 675,
-      "color": "#D66144",
+      "x": -980,
+      "y": 2228,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "grundlagen-des-ableitungsbegriffs",
@@ -1662,13 +1662,13 @@
       "domain": "Analysis",
       "title": "Grundlagen des Ableitungsbegriffs",
       "text": "",
-      "x": -779,
-      "y": 535,
-      "color": "#D66144",
+      "x": -980,
+      "y": 348,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "kettenregel",
@@ -1677,13 +1677,13 @@
       "domain": "Analysis",
       "title": "Kettenregel",
       "text": "",
-      "x": -620,
-      "y": 1172,
-      "color": "#D66144",
+      "x": -980,
+      "y": 1052,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "kruemmungsverhalten",
@@ -1692,13 +1692,13 @@
       "domain": "Analysis",
       "title": "Krümmungsverhalten",
       "text": "",
-      "x": -963,
-      "y": 1343,
-      "color": "#D66144",
+      "x": -980,
+      "y": 1288,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "lokale-und-globale-extrema",
@@ -1707,13 +1707,13 @@
       "domain": "Analysis",
       "title": "lokale und globale Extrema",
       "text": "",
-      "x": -710,
-      "y": 729,
-      "color": "#D66144",
+      "x": -980,
+      "y": 582,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "monotonie",
@@ -1722,13 +1722,13 @@
       "domain": "Analysis",
       "title": "Monotonie",
       "text": "",
-      "x": -655,
-      "y": 928,
-      "color": "#D66144",
+      "x": -980,
+      "y": 818,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "produktregel",
@@ -1737,13 +1737,13 @@
       "domain": "Analysis",
       "title": "Produktregel",
       "text": "",
-      "x": -1499,
-      "y": 1405,
-      "color": "#D66144",
+      "x": -980,
+      "y": 1522,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "rekonstruktion-von-funktionstermen-steckbriefaufgaben",
@@ -1752,13 +1752,13 @@
       "domain": "Analysis",
       "title": "Rekonstruktion von Funktionstermen (\"Steckbriefaufgaben\")",
       "text": "",
-      "x": -1990,
-      "y": 1289,
-      "color": "#D66144",
+      "x": -980,
+      "y": 1758,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "wendepunkte",
@@ -1767,13 +1767,13 @@
       "domain": "Analysis",
       "title": "Wendepunkte",
       "text": "",
-      "x": -2061,
-      "y": 957,
-      "color": "#D66144",
+      "x": -980,
+      "y": 1992,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "funktionen",
@@ -1784,11 +1784,11 @@
       "text": "Eine Funktion $f$ ist eine eindeutige Zuordnung, die jedem Element $x$ einer Definitionsmenge $D$ genau ein Element in einer Zielmenge $Z$ zuweist. Man schreibt: \n$f : D \\rightarrow Z, x \\mapsto y = f(x)$ oder auch $y = x$\n\nEine Funktion erzeugt, durch die Abbildung aller einzelner Elemente als Punkte in einem Koordinatensystem, einen Funktionsgraphen.",
       "x": -1355,
       "y": 584,
-      "color": "#D4732A",
+      "color": "#F0A65A",
       "media": [],
       "depth": 2,
       "minGrade": 7,
-      "parentColor": "#C97A16"
+      "parentColor": "#F2C95C"
     },
     {
       "id": "exponentialfunktionen",
@@ -1799,11 +1799,11 @@
       "text": "Eine Exponentialfunktion beschreibt ein Wachstum oder einen Zerfall, bei der die Änderungsrate proportional zum aktuellen Wert ist. Im Gegensatz dazu bspw. haben lineare Funktionen eine konstante Änderungsrate.",
       "x": -787,
       "y": 339,
-      "color": "#D66144",
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "e-funktionen",
@@ -1814,7 +1814,7 @@
       "text": "Wenn eine Exponentialfunktion die Basis $e$ als Wachstumsfaktor hat, nennen wir sie $e$-Funktion mit der Funktionsgleichung $f(x) = a \\cdot e^{x}$",
       "x": -173,
       "y": 254,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [
         {
           "type": "ggb",
@@ -1824,7 +1824,7 @@
       ],
       "depth": 4,
       "minGrade": 12,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "funktionsgleichung-exp",
@@ -1835,11 +1835,11 @@
       "text": "Eine Zuordnung, die exponentielles Wachstum oder Zerfall beschreibt, hat grundlegend die Funktionsgleichung $f(x) = a \\cdot q^{x}$ mit dem Grundwert $a$ und dem Wachstumsfaktor $q$",
       "x": -691,
       "y": -189,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [],
       "depth": 4,
       "minGrade": 10,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "ganzrationale-funktionen",
@@ -1850,11 +1850,11 @@
       "text": "Eine Funktion, die aus einer endlichen Summe von [[Potenzfunktionen]] mit natürlichen Exponenten und konstanten Koeffizienten besteht wird als ganzrationale Funktion definiert und durch die Funktionsgleichung $f(x) = a_{n} \\cdot x^{n} + a_{n-1} \\cdot x^{n-1} + ... + a_{1} \\cdot x + a_{0}$ mit $a_{n}, a_{n-1}, ... , a_{1}, a_{0} \\in \\mathbb{R}$ beschrieben.",
       "x": -1270,
       "y": 1505,
-      "color": "#D66144",
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "lineare-funktionen",
@@ -1862,14 +1862,14 @@
       "parentId": "funktionen",
       "domain": "Analysis",
       "title": "lineare Funktionen",
-      "text": "Lineare Funktionen haben die Form \n$ f(x)=m \\cdot x+b$ \nmit der [[Steigung|Steigung (lin)]] $𝑚$ und dem [[Y-Achsenabschnitt|Y-Achsenabschnitt (lin)]] $b$. Sie stellen eine konstante Änderungsrate dar und ergeben in der grafischen Darstellung eine Gerade.",
+      "text": "Lineare Funktionen haben die Form $$f(x)=m \\cdot x+b$$ mit der [[Steigung|Steigung (lin)]] $$𝑚$$ und dem [[Y-Achsenabschnitt|Y-Achsenabschnitt (lin)]] $$b$$. Sie stellen eine konstante Änderungsrate dar und ergeben in der grafischen Darstellung eine Gerade.",
       "x": -2021,
       "y": 200,
-      "color": "#D66144",
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "funktionsgleichung-lin",
@@ -1880,7 +1880,7 @@
       "text": "Eine lineare Funktion $f$ wird durch die Gleichung:\n \n$f(x) = m \\cdot x + b$ mit $m,b \\in \\mathbb{R}$\n\nDie Variable $m$ beschreibt hier die [[Steigung|Steigung (lin)]] oder Änderungsrate der Funktion und die Variable $b$ steht hier für den [[Y-Achsenabschnitt|Y-Achsenabschnitt (lin)]].",
       "x": -2670,
       "y": -12,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [
         {
           "type": "ggb",
@@ -1890,7 +1890,7 @@
       ],
       "depth": 4,
       "minGrade": 7,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "steigung-lin",
@@ -1901,11 +1901,11 @@
       "text": "Die Steigung, bzw. Änderungsrate, $m$ einer linearen Funktion $f(x)$ wird als ein sogenannter Differenzenquotient beschrieben und ergibt sich aus der Betrachtung von dem Verhältnis zwischen der Verschiebung in $y$-Richtung und der Verschiebung in $x$-Richtung. Die entstehende Gleichung wird geometrisch interpretiert als Verschiebung von Punkt $P_{1}$ mit $(x_{1} | f( x_{1} ))$ zu Punkt $P_{2}$ mit $(x_{2} | f( x_{2} ))$. \n\n$$m = \\frac{f( x_{2})-f( x_{1})}{x_{2}-x_{1}}$$",
       "x": -3220,
       "y": -323,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [],
       "depth": 5,
       "minGrade": 7,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "y-achsenabschnitt-lin",
@@ -1916,11 +1916,11 @@
       "text": "Der $y$-Achsenabschnitt beschreibt den Funktionswert des Schnittpunktes der Geraden $f(x)$ mit der $y$-Achse und im Sachzusammenhang häufig einen Start- oder Grundwert der sich linear vermehrt oder verringert.",
       "x": -2461,
       "y": -585,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [],
       "depth": 5,
       "minGrade": 7,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "natuerliche-logarithmusfunktion",
@@ -1931,11 +1931,11 @@
       "text": "",
       "x": -2006,
       "y": 1042,
-      "color": "#D66144",
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "potenzfunktionen",
@@ -1946,7 +1946,7 @@
       "text": "Eine Potenzfunktion ist eine elementare mathematische Funktion, die durch die Gleichung $f(x)  = x^{n}$ definiert ist, wobei der Exponent eine feste reelle Zahl $n$ darstellt und die Basis $x$ die unabhängige Variable ist. Der Exponent $n$ ist eine konstante reelle Zahl, die das Verhalten der Funktion maßgeblich bestimmt.",
       "x": -765,
       "y": 939,
-      "color": "#D66144",
+      "color": "#EB8663",
       "media": [
         {
           "type": "ggb",
@@ -1956,7 +1956,7 @@
       ],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "quadratische-funktionen",
@@ -1967,11 +1967,11 @@
       "text": "Die quadratische Funktion $f(x) = a x^{2} + b x +c $ ist eine bestimmte [[Potenzfunktion|Potenzfunktionen]] und beschreibt geometrisch immer eine Parabel, solange $a \\neq 0$ gilt.",
       "x": -1349,
       "y": 98,
-      "color": "#D66144",
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "funktionsgleichung-quadr",
@@ -1982,11 +1982,11 @@
       "text": "Die quadratische Funktionsgleichung hat konventionell drei verschiedene Arten von Gleichungen für die Beschreibung der gleichen Funktion. \n\n1. [[Normalform]]:\n\n$f(x) = a x^{2} + b x + c$\n\n2. [[Scheitelpunktsform]]:\n\n$f(x) = a(x-d)^{2} + e$ , mit dem Scheitelpunkt $S(d|e)$ und dem Streckungs-/ Stauchungsfaktor $a$\n\n3. [[Faktorisierte Form]]: \n\n$f(x) = (x-n_{1})(x-n_{2})$ mit $n_{1}$ und $n_{2}$ als Nullstellen der Funktion $f(x)$",
       "x": -1327,
       "y": -308,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [],
       "depth": 4,
       "minGrade": 8,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "faktorisierte-form",
@@ -1997,7 +1997,7 @@
       "text": "Eine quadratische Form, welche durch das Produkt ihrer Nullstellen $n_{1}$ und $n_{2}$ beschrieben wird hat die Funktionsgleichung $f(x) = (x - n_{1}) \\cdot (x - n_{2})$",
       "x": -727,
       "y": -819,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [
         {
           "type": "ggb",
@@ -2007,7 +2007,7 @@
       ],
       "depth": 5,
       "minGrade": 9,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "normalform",
@@ -2018,7 +2018,7 @@
       "text": "Eine quadratische Funktion in Normalform gibt Auskunft über den Streckungs- oder Stauchungsfaktor $a$ und den $y$-Achsenabschnitt $c$ durch die Funktionsgleichung $f(x) = a \\cdot x^{2} + b \\cdot x + c$",
       "x": -1308,
       "y": -867,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [
         {
           "type": "ggb",
@@ -2028,7 +2028,7 @@
       ],
       "depth": 5,
       "minGrade": 8,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "scheitelpunktsform",
@@ -2039,7 +2039,7 @@
       "text": "Eine quadratische Funktion beschrieben durch den Scheitelpunkt $S(d|e)$ und den Streckungs- oder Stauchungsfaktor $a$ ergibt die Funktionsgleichung $f(x) = a \\cdot (x-d)^{2} +e$",
       "x": -1851,
       "y": -865,
-      "color": "#CE535B",
+      "color": "#E36D6D",
       "media": [
         {
           "type": "ggb",
@@ -2049,7 +2049,7 @@
       ],
       "depth": 5,
       "minGrade": 8,
-      "parentColor": "#D66144"
+      "parentColor": "#EB8663"
     },
     {
       "id": "integralrechnung",
@@ -2060,11 +2060,11 @@
       "text": "Integralrechnung ist ein zentrales Konzept der [[Analysis]], das eng mit der [[Differentialrechnung]] verbunden ist. Sie dient dazu, Flächen unter Funktionsgraphen zu berechnen, Akkumulationsprozesse (wie Weg aus Geschwindigkeit oder Arbeit aus Kraft) zu modellieren und die Umkehrung der Differentiation durchzuführen.\n\n\n__Unbestimmte Integrale (Antidifferentiation):__\nHier wird eine Stammfunktion $$F(x)$$ gesucht, sodass $$F'(x) = f(x)$$. Das Ergebnis ist eine Funktionenschar:\n\n$$\\int f(x) dx = F(x) + C$$ mit $$C \\in \\mathbb{R}$$\n\n__Bestimmte Integrale (Flächenberechnung):__\nDiese berechnen den orientierten Flächeninhalt zwischen einer Funktion $$f(x)$$ und der $$x$$ - Achse über ein Intervall $$[a;b]$$: \n\n$$\\int_a^bf(x) dx = F(b)- F(a)$$.\n\nDer Hauptsatz der Differential- und Integralrechnung verbindet beide Konzepte: Er besagt, dass Integration die Umkehrung der Differentiation ist und stellt damit die Grundlage für die Berechnung bestimmter Integrale mittels Stammfunktionen dar.\n\nAnwendungen finden sich in Physik (z. B. Arbeit, Volumenberechnung), Wahrscheinlichkeitstheorie (Erwartungswerte) und vielen anderen Bereichen. Zusammengefasst: Die Integralrechnung quantifiziert, wie sich Größen über die Zeit oder den Raum ansammeln.",
       "x": -935,
       "y": 935,
-      "color": "#D4732A",
+      "color": "#F0A65A",
       "media": [],
       "depth": 2,
       "minGrade": 12,
-      "parentColor": "#C97A16"
+      "parentColor": "#F2C95C"
     },
     {
       "id": "bestandsfunktion",
@@ -2073,13 +2073,13 @@
       "domain": "Analysis",
       "title": "Bestandsfunktion",
       "text": "",
-      "x": -1425,
-      "y": 660,
-      "color": "#D66144",
+      "x": -550,
+      "y": -122,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "bestimmtes-integral",
@@ -2088,13 +2088,13 @@
       "domain": "Analysis",
       "title": "Bestimmtes Integral",
       "text": "",
-      "x": -1118,
-      "y": 494,
-      "color": "#D66144",
+      "x": -550,
+      "y": 112,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "hauptsatz-der-differential-und-integralrechnung",
@@ -2103,13 +2103,13 @@
       "domain": "Analysis",
       "title": "Hauptsatz der Differential- und Integralrechnung",
       "text": "",
-      "x": -665,
-      "y": 475,
-      "color": "#D66144",
+      "x": -550,
+      "y": 348,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "integralfunktion",
@@ -2118,13 +2118,13 @@
       "domain": "Analysis",
       "title": "Integralfunktion",
       "text": "",
-      "x": -457,
-      "y": 697,
-      "color": "#D66144",
+      "x": -550,
+      "y": 582,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "intervalladditivitaet-und-linearitaet-von-integralen",
@@ -2133,13 +2133,13 @@
       "domain": "Analysis",
       "title": "Intervalladditivität und Linearität von Integralen",
       "text": "",
-      "x": -385,
-      "y": 926,
-      "color": "#D66144",
+      "x": -550,
+      "y": 818,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "orientierte-flaeche",
@@ -2148,13 +2148,13 @@
       "domain": "Analysis",
       "title": "Orientierte Fläche",
       "text": "",
-      "x": -335,
-      "y": 1190,
-      "color": "#D66144",
+      "x": -550,
+      "y": 1052,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "produktsumme",
@@ -2163,13 +2163,13 @@
       "domain": "Analysis",
       "title": "Produktsumme",
       "text": "",
-      "x": -669,
-      "y": 1326,
-      "color": "#D66144",
+      "x": -550,
+      "y": 1288,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "stammfunktion",
@@ -2178,13 +2178,13 @@
       "domain": "Analysis",
       "title": "Stammfunktion",
       "text": "",
-      "x": -1115,
-      "y": 1333,
-      "color": "#D66144",
+      "x": -550,
+      "y": 1522,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "uneigentliche-integrale",
@@ -2193,13 +2193,13 @@
       "domain": "Analysis",
       "title": "Uneigentliche Integrale",
       "text": "",
-      "x": -1395,
-      "y": 1159,
-      "color": "#D66144",
+      "x": -550,
+      "y": 1758,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "volumina-von-rotationskoerpern",
@@ -2208,13 +2208,13 @@
       "domain": "Analysis",
       "title": "Volumina von Rotationskörpern",
       "text": "",
-      "x": -1488,
-      "y": 885,
-      "color": "#D66144",
+      "x": -550,
+      "y": 1992,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "transformationen",
@@ -2225,11 +2225,11 @@
       "text": "",
       "x": -935,
       "y": 705,
-      "color": "#D4732A",
+      "color": "#F0A65A",
       "media": [],
       "depth": 2,
       "minGrade": 8,
-      "parentColor": "#C97A16"
+      "parentColor": "#F2C95C"
     },
     {
       "id": "spiegelung-an-koordinatenachsen",
@@ -2238,13 +2238,13 @@
       "domain": "Analysis",
       "title": "Spiegelung an Koordinatenachsen",
       "text": "",
-      "x": -921,
-      "y": 1079,
-      "color": "#D66144",
+      "x": -550,
+      "y": 940,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 10,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "streckung",
@@ -2253,13 +2253,13 @@
       "domain": "Analysis",
       "title": "Streckung",
       "text": "",
-      "x": -1421,
-      "y": 460,
-      "color": "#D66144",
+      "x": -550,
+      "y": 470,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "verschiebung",
@@ -2268,13 +2268,13 @@
       "domain": "Analysis",
       "title": "Verschiebung",
       "text": "",
-      "x": -389,
-      "y": 455,
-      "color": "#D66144",
+      "x": -550,
+      "y": 705,
+      "color": "#EB8663",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#D4732A"
+      "parentColor": "#F0A65A"
     },
     {
       "id": "stochastik",
@@ -2287,11 +2287,11 @@
       "text": "Statistische Daten, Wahrscheinlichkeit & Verteilungen",
       "x": 1150,
       "y": 820,
-      "color": "#7E57C2",
+      "color": "#A982C4",
       "media": [],
       "depth": 1,
       "minGrade": 5,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "beurteilende-statistik",
@@ -2300,13 +2300,13 @@
       "domain": "Stochastik",
       "title": "Beurteilende Statistik",
       "text": "",
-      "x": 1147,
-      "y": 1143,
-      "color": "#93559E",
+      "x": 1150,
+      "y": 935,
+      "color": "#C27FB3",
       "media": [],
       "depth": 2,
       "minGrade": 13,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "hypothesentesten",
@@ -2315,13 +2315,13 @@
       "domain": "Stochastik",
       "title": "Hypothesentesten",
       "text": "",
-      "x": 741,
-      "y": 844,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 582,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "konfidenzintervall",
@@ -2330,13 +2330,13 @@
       "domain": "Stochastik",
       "title": "Konfidenzintervall",
       "text": "",
-      "x": 1584,
-      "y": 845,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 818,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "prognoseintervall",
@@ -2345,13 +2345,13 @@
       "domain": "Stochastik",
       "title": "Prognoseintervall",
       "text": "",
-      "x": 1599,
-      "y": 1396,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1052,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "stichprobenumfang",
@@ -2360,13 +2360,13 @@
       "domain": "Stochastik",
       "title": "Stichprobenumfang",
       "text": "",
-      "x": 755,
-      "y": 1397,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1288,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "binomialverteilung",
@@ -2377,11 +2377,11 @@
       "text": "",
       "x": 720,
       "y": 935,
-      "color": "#93559E",
+      "color": "#C27FB3",
       "media": [],
       "depth": 2,
       "minGrade": 12,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "binomialkoeffizient",
@@ -2390,13 +2390,13 @@
       "domain": "Stochastik",
       "title": "Binomialkoeffizient",
       "text": "",
-      "x": 236,
-      "y": 705,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 582,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "histogramme",
@@ -2405,13 +2405,13 @@
       "domain": "Stochastik",
       "title": "Histogramme",
       "text": "",
-      "x": 1150,
-      "y": 694,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 818,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "kenngroessen",
@@ -2420,13 +2420,13 @@
       "domain": "Stochastik",
       "title": "Kenngrößen",
       "text": "",
-      "x": 1189,
-      "y": 1121,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1052,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "regeln",
@@ -2435,13 +2435,13 @@
       "domain": "Stochastik",
       "title": "σ-Regeln",
       "text": "",
-      "x": 246,
-      "y": 1114,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1288,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 12,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "diskrete-zufallsgroessen",
@@ -2452,11 +2452,11 @@
       "text": "",
       "x": 1580,
       "y": 705,
-      "color": "#93559E",
+      "color": "#C27FB3",
       "media": [],
       "depth": 2,
       "minGrade": 11,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "erwartungswert",
@@ -2465,13 +2465,13 @@
       "domain": "Stochastik",
       "title": "Erwartungswert",
       "text": "$$µ(x)=\\sum_{i=1}^{n} x_{i}\\cdot px_{i}$$",
-      "x": 1087,
-      "y": 458,
-      "color": "#AA558A",
+      "x": 1965,
+      "y": 352,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "standardabweichung",
@@ -2479,14 +2479,14 @@
       "parentId": "diskrete-zufallsgroessen",
       "domain": "Stochastik",
       "title": "Standardabweichung",
-      "text": "$\\sigma(x) = \\sqrt{\\sum_{i=1}^{n} (µ-x_{i})^2 \\cdot p(x_{i})}$",
-      "x": 2053,
-      "y": 438,
-      "color": "#AA558A",
+      "text": "$$\\sigma(x) = \\sqrt{\\sum_{i=1}^{n} (µ-x_{i})^2 \\cdot p(x_{i})}",
+      "x": 1965,
+      "y": 588,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "varianz",
@@ -2494,14 +2494,14 @@
       "parentId": "diskrete-zufallsgroessen",
       "domain": "Stochastik",
       "title": "Varianz",
-      "text": "$\\sigma^2(x)=\\sum_{i=1}^{n} (µ-x_{i})^2 \\cdot p(x_{i})$",
-      "x": 2103,
-      "y": 993,
-      "color": "#AA558A",
+      "text": "$$\\sigma^2(x)=\\sum_{i=1}^{n} (µ-x_{i})^2 \\cdot p(x_{i})",
+      "x": 1965,
+      "y": 822,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "wahrscheinlichkeitsverteilungen",
@@ -2510,13 +2510,13 @@
       "domain": "Stochastik",
       "title": "Wahrscheinlichkeitsverteilungen",
       "text": "",
-      "x": 1108,
-      "y": 958,
-      "color": "#AA558A",
+      "x": 1965,
+      "y": 1058,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "normalverteilung",
@@ -2527,11 +2527,11 @@
       "text": "",
       "x": 1580,
       "y": 935,
-      "color": "#93559E",
+      "color": "#C27FB3",
       "media": [],
       "depth": 2,
       "minGrade": 13,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "dichtefunktion-gauss-sche-glockenkurve",
@@ -2540,13 +2540,13 @@
       "domain": "Stochastik",
       "title": "Dichtefunktion (\"Gauß'sche Glockenkurve\")",
       "text": "",
-      "x": 1153,
-      "y": 698,
-      "color": "#AA558A",
+      "x": 1965,
+      "y": 582,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "graph-der-verteilungsfunktion",
@@ -2555,13 +2555,13 @@
       "domain": "Stochastik",
       "title": "Graph der Verteilungsfunktion",
       "text": "",
-      "x": 1915,
-      "y": 694,
-      "color": "#AA558A",
+      "x": 1965,
+      "y": 818,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "parameter-und",
@@ -2570,13 +2570,13 @@
       "domain": "Stochastik",
       "title": "Parameter µ und σ",
       "text": "",
-      "x": 2028,
-      "y": 1128,
-      "color": "#AA558A",
+      "x": 1965,
+      "y": 1052,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "unterscheidung-diskreter-und-stetiger-zufallsgroessen",
@@ -2585,13 +2585,13 @@
       "domain": "Stochastik",
       "title": "Unterscheidung diskreter und stetiger Zufallsgrößen",
       "text": "",
-      "x": 1153,
-      "y": 1122,
-      "color": "#AA558A",
+      "x": 1965,
+      "y": 1288,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 13,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "statistische-daten",
@@ -2602,11 +2602,11 @@
       "text": "",
       "x": 720,
       "y": 705,
-      "color": "#93559E",
+      "color": "#C27FB3",
       "media": [],
       "depth": 2,
       "minGrade": 5,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "analyse-und-kritische-beurteilung-grafischer-darstellungen-manipulationen",
@@ -2615,13 +2615,13 @@
       "domain": "Stochastik",
       "title": "Analyse und kritische Beurteilung grafischer Darstellungen (Manipulationen)",
       "text": "",
-      "x": 1297,
-      "y": 1139,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1292,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "arithmetisches-mittel",
@@ -2629,14 +2629,14 @@
       "parentId": "statistische-daten",
       "domain": "Stochastik",
       "title": "Arithmetisches Mittel",
-      "text": "Das arithmetische Mittel ist der Quotient aus der Summe aller Werte und der Menge aller Werte.\n\n$ \\overline{x} \\coloneqq \\frac{x_1+x_2+\\dots+x_n}{n} = \\frac{1}{n}\\cdot\\sum x_i$",
-      "x": 1196,
-      "y": 406,
-      "color": "#AA558A",
+      "text": "Das arithmetische Mittel ist der Quotient aus der Summe aller Werte und der Menge aller Werte.\n\n$$ \\overline{x} \\coloneqq \\frac{x_1+x_2+\\dots+x_n}{n} = \\frac{1}{n}\\cdot\\sum x_i",
+      "x": 1105,
+      "y": 822,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "darstellungen",
@@ -2645,13 +2645,13 @@
       "domain": "Stochastik",
       "title": "Darstellungen",
       "text": "",
-      "x": 191,
-      "y": 361,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": -352,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "boxplot",
@@ -2660,13 +2660,13 @@
       "domain": "Stochastik",
       "title": "Boxplot",
       "text": "Ein Boxplot ist eine graphische Darstellungsart von relevanten statistischen Kenngrößen (Spannweite, Median, Quartile).",
-      "x": 15,
-      "y": -166,
-      "color": "#BC5A77",
+      "x": 1490,
+      "y": -118,
+      "color": "#E28A8E",
       "media": [],
       "depth": 4,
       "minGrade": 7,
-      "parentColor": "#AA558A"
+      "parentColor": "#D6809F"
     },
     {
       "id": "kreisdiagramme",
@@ -2675,13 +2675,13 @@
       "domain": "Stochastik",
       "title": "Kreisdiagramme",
       "text": "",
-      "x": -344,
-      "y": 89,
-      "color": "#BC5A77",
+      "x": 1490,
+      "y": -352,
+      "color": "#E28A8E",
       "media": [],
       "depth": 4,
       "minGrade": 6,
-      "parentColor": "#AA558A"
+      "parentColor": "#D6809F"
     },
     {
       "id": "saeulendiagramme",
@@ -2690,13 +2690,13 @@
       "domain": "Stochastik",
       "title": "Säulendiagramme",
       "text": "",
-      "x": -517,
-      "y": 369,
-      "color": "#BC5A77",
+      "x": 1490,
+      "y": -588,
+      "color": "#E28A8E",
       "media": [],
       "depth": 4,
       "minGrade": 5,
-      "parentColor": "#AA558A"
+      "parentColor": "#D6809F"
     },
     {
       "id": "datenerhebung",
@@ -2705,13 +2705,13 @@
       "domain": "Stochastik",
       "title": "Datenerhebung",
       "text": "",
-      "x": 703,
-      "y": 304,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 352,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 5,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "klasseneinteilungen",
@@ -2720,13 +2720,13 @@
       "domain": "Stochastik",
       "title": "Klasseneinteilungen",
       "text": "",
-      "x": 1423,
-      "y": 47,
-      "color": "#BC5A77",
+      "x": 1490,
+      "y": 588,
+      "color": "#E28A8E",
       "media": [],
       "depth": 4,
       "minGrade": 6,
-      "parentColor": "#AA558A"
+      "parentColor": "#D6809F"
     },
     {
       "id": "strichlisten",
@@ -2735,13 +2735,13 @@
       "domain": "Stochastik",
       "title": "Strichlisten",
       "text": "",
-      "x": 494,
-      "y": -241,
-      "color": "#BC5A77",
+      "x": 1490,
+      "y": 118,
+      "color": "#E28A8E",
       "media": [],
       "depth": 4,
       "minGrade": 5,
-      "parentColor": "#AA558A"
+      "parentColor": "#D6809F"
     },
     {
       "id": "urlisten",
@@ -2750,13 +2750,13 @@
       "domain": "Stochastik",
       "title": "Urlisten",
       "text": "Eine Urliste von Daten ist eine unsortierte Auflistung von einzelnen Datenpunkten (bspw. die Sprungweiten aller Teilnehmenden in chronologischer Reihenfolge), welche die Grundlage für alle weiteren statistischen Untersuchen bildet.",
-      "x": 1002,
-      "y": -166,
-      "color": "#BC5A77",
+      "x": 1490,
+      "y": 352,
+      "color": "#E28A8E",
       "media": [],
       "depth": 4,
       "minGrade": 5,
-      "parentColor": "#AA558A"
+      "parentColor": "#D6809F"
     },
     {
       "id": "median",
@@ -2765,13 +2765,13 @@
       "domain": "Stochastik",
       "title": "Median",
       "text": "Der Median wird bestimmt durch die Sortierung aller zu untersuchenden Werte. Ist die Menge der Werte ungerade, ist der Median der \"mittlere\" Wert, also der Wert der quantitativ gleichweit vom Maximum und Minimum entfernt ist. Ist die Menge der Werte gerade, gibt es keinen einzelnen \"mittleren\" Wert, sondern zwei. Aus diesen beiden wird das arithmetische Mittel gebildet, dies ist dann der Median des Datensatzes.",
-      "x": 770,
-      "y": 1212,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1528,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "modalwert",
@@ -2780,13 +2780,13 @@
       "domain": "Stochastik",
       "title": "Modalwert",
       "text": "Der Modalwert ist eine Form des [[Durchschnitts|Durchschnitt]] und stellt den Wert mit der höchsten [[absoluten Häufigkeit|Absolute Häufigkeiten]] dar.",
-      "x": 238,
-      "y": 1111,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1762,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "relative-und-absolute-haeufigkeiten",
@@ -2795,13 +2795,13 @@
       "domain": "Stochastik",
       "title": "Relative und absolute Häufigkeiten",
       "text": "",
-      "x": 1393,
-      "y": 742,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1058,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "stichprobenuntersuchung-mithilfe-von-lage-und-streumassen",
@@ -2810,13 +2810,13 @@
       "domain": "Stochastik",
       "title": "Stichprobenuntersuchung mithilfe von Lage- und Streumaßen",
       "text": "",
-      "x": -15,
-      "y": 710,
-      "color": "#AA558A",
+      "x": 1105,
+      "y": 1998,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "wahrscheinlichkeiten-und-zufallsexperimente",
@@ -2824,14 +2824,14 @@
       "parentId": "stochastik",
       "domain": "Stochastik",
       "title": "Wahrscheinlichkeiten und Zufallsexperimente",
-      "text": "Eine Wahrscheinlichkeit $p$ beschreibt die Verteilung eines Ereignisses $E$ aus einer Ergebnismenge $\\Omega$ . Diese Verteilung ergibt sich oft aus einer Betrachtung von relativen Häufigkeiten.",
+      "text": "Eine Wahrscheinlichkeit $$p$$ beschreibt die Verteilung eines Ereignisses $$E$$ aus einer Ergebnismenge $$\\Omega$$ . Diese Verteilung ergibt sich oft aus einer Betrachtung von relativen Häufigkeiten.",
       "x": 1150,
       "y": 705,
-      "color": "#93559E",
+      "color": "#C27FB3",
       "media": [],
       "depth": 2,
       "minGrade": 6,
-      "parentColor": "#7E57C2"
+      "parentColor": "#A982C4"
     },
     {
       "id": "baumdiagramm",
@@ -2840,13 +2840,13 @@
       "domain": "Stochastik",
       "title": "Baumdiagramm",
       "text": "",
-      "x": 1352,
-      "y": 127,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 118,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "bedingte-wahrscheinlichkeit",
@@ -2855,13 +2855,13 @@
       "domain": "Stochastik",
       "title": "Bedingte Wahrscheinlichkeit",
       "text": "",
-      "x": 922,
-      "y": 1243,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1528,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "ein-und-zweistufige-zufallsversuche",
@@ -2870,13 +2870,13 @@
       "domain": "Stochastik",
       "title": "Ein- und zweistufige Zufallsversuche",
       "text": "",
-      "x": 1765,
-      "y": 285,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 352,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "empirisches-gesetz-der-grossen-zahlen-laplace-wahrscheinlichkeit-pfadregeln",
@@ -2885,13 +2885,13 @@
       "domain": "Stochastik",
       "title": "Empirisches Gesetz der großen Zahlen, Laplace-Wahrscheinlichkeit, Pfadregeln",
       "text": "",
-      "x": 1897,
-      "y": 567,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 588,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 7,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "ereignis",
@@ -2900,13 +2900,13 @@
       "domain": "Stochastik",
       "title": "Ereignis",
       "text": "",
-      "x": 415,
-      "y": 553,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": -588,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "ergebnis",
@@ -2915,13 +2915,13 @@
       "domain": "Stochastik",
       "title": "Ergebnis",
       "text": "",
-      "x": 516,
-      "y": 291,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": -352,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "kombinatorische-ueberlegungen",
@@ -2930,13 +2930,13 @@
       "domain": "Stochastik",
       "title": "Kombinatorische Überlegungen",
       "text": "",
-      "x": 1906,
-      "y": 839,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 822,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "simulationen-stochastischer-situationen",
@@ -2945,13 +2945,13 @@
       "domain": "Stochastik",
       "title": "Simulationen stochastischer Situationen",
       "text": "",
-      "x": 1876,
-      "y": 1113,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1058,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "stochastische-unabhaengigkeit",
@@ -2960,13 +2960,13 @@
       "domain": "Stochastik",
       "title": "Stochastische Unabhängigkeit",
       "text": "",
-      "x": 401,
-      "y": 852,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1998,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 11,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "urnenmodelle-ziehen-mit-und-ohne-zuruecklegen",
@@ -2975,13 +2975,13 @@
       "domain": "Stochastik",
       "title": "Urnenmodelle (Ziehen mit und ohne Zurücklegen)",
       "text": "",
-      "x": 1457,
-      "y": 1266,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1292,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 8,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "vierfeldertafel",
@@ -2990,13 +2990,13 @@
       "domain": "Stochastik",
       "title": "Vierfeldertafel",
       "text": "",
-      "x": 517,
-      "y": 1114,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": 1762,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 9,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     },
     {
       "id": "wahrscheinlichkeit",
@@ -3005,13 +3005,13 @@
       "domain": "Stochastik",
       "title": "Wahrscheinlichkeit",
       "text": "",
-      "x": 891,
-      "y": 133,
-      "color": "#AA558A",
+      "x": 1535,
+      "y": -118,
+      "color": "#D6809F",
       "media": [],
       "depth": 3,
       "minGrade": 6,
-      "parentColor": "#93559E"
+      "parentColor": "#C27FB3"
     }
   ]
 }
