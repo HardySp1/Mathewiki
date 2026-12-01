@@ -172,40 +172,40 @@ async function init() {
 function syncViewGlider() {
   const glider = document.getElementById('viewSwitchGlider');
   const btnW = document.getElementById('btnViewWissensraum');
-  const btnI = document.getElementById('btnViewIstZustand');
+  const btnI = document.getElementById('btnViewSkilltree');
   if (!glider || !btnW || !btnI) return;
 
-  const activeBtn = activeAppView === 'ist-zustand' ? btnI : btnW;
+  const activeBtn = activeAppView === 'skilltree' ? btnI : btnW;
   glider.style.width = activeBtn.offsetWidth + 'px';
   glider.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
 
   btnW.classList.toggle('active', activeAppView === 'wissensraum');
-  btnI.classList.toggle('active', activeAppView === 'ist-zustand');
+  btnI.classList.toggle('active', activeAppView === 'skilltree');
   btnW.setAttribute('aria-selected', String(activeAppView === 'wissensraum'));
-  btnI.setAttribute('aria-selected', String(activeAppView === 'ist-zustand'));
+  btnI.setAttribute('aria-selected', String(activeAppView === 'skilltree'));
 }
 
 function switchAppView(targetView) {
-  if (targetView !== 'wissensraum' && targetView !== 'ist-zustand') return;
+  if (targetView !== 'wissensraum' && targetView !== 'skilltree') return;
   activeAppView = targetView;
   document.body.setAttribute('data-view', targetView);
 
-  const statusView = document.getElementById('statusView');
-  if (targetView === 'ist-zustand') {
-    statusView.classList.remove('hidden');
-    renderStatusView();
+  const stView = document.getElementById('skilltreeView');
+  if (targetView === 'skilltree') {
+    if (stView) stView.classList.remove('hidden');
+    renderSkilltreeView();
   } else {
-    statusView.classList.add('hidden');
+    if (stView) stView.classList.add('hidden');
     updateTransform();
   }
   syncViewGlider();
 }
 
 function handleBrandClick() {
-  if (activeAppView === 'ist-zustand') {
-    statusDomainFilter = 'all';
-    statusStateFilter = 'all';
-    renderStatusView();
+  if (activeAppView === 'skilltree') { selectedSkillId = nodeId; renderSkilltreeView(); return; } if (false) {
+    skilltreeDomainFilter = 'all';
+    selectedSkillId = null;
+    renderSkilltreeView();
   } else {
     focusOverview();
   }
@@ -215,231 +215,6 @@ window.addEventListener('resize', () => {
   syncInfiniteGrid();
   syncViewGlider();
 });
-
-/* =========================================================================
-   ANSICHT 2: SELBSTÜBERPRÜFENDE IST-ZUSTANDS-DARSTELLUNG (OHNE SESSIONS)
-   ========================================================================= */
-function getSelfCheckState(nodeId) {
-  return selfCheckState.get(nodeId) || 'open';
-}
-
-function setSelfCheckState(nodeId, state) {
-  if (state === 'open') {
-    selfCheckState.delete(nodeId);
-  } else {
-    selfCheckState.set(nodeId, state);
-  }
-  renderStatusView();
-}
-
-function toggleSelfCheckDetails(nodeId) {
-  if (expandedCheckIds.has(nodeId)) {
-    expandedCheckIds.delete(nodeId);
-  } else {
-    expandedCheckIds.add(nodeId);
-  }
-  renderStatusView();
-}
-
-function resetSelfCheckState() {
-  selfCheckState.clear();
-  expandedCheckIds.clear();
-  renderStatusView();
-  showToast('Selbsteinschätzung zurückgesetzt');
-}
-
-function openNodeFromStatus(nodeId) {
-  switchAppView('wissensraum');
-  jumpToNode(nodeId);
-}
-
-function renderStatusView() {
-  const container = document.getElementById('statusContainer');
-  if (!container) return;
-
-  const nodeMap = new Map(appData.nodes.map(n => [n.id, n]));
-  const domains = appData.nodes.filter(n => n.level === 1 && isNodeAllowedByGrade(n));
-  const allBlocks = appData.nodes.filter(n => n.level >= 3 && isNodeAllowedByGrade(n));
-
-  let secureTotal = 0;
-  let practiceTotal = 0;
-  let openTotal = 0;
-  let contentFilledTotal = 0;
-
-  allBlocks.forEach(b => {
-    const st = getSelfCheckState(b.id);
-    if (st === 'secure') secureTotal++;
-    else if (st === 'practice') practiceTotal++;
-    else openTotal++;
-    if (hasReadableContent(b)) contentFilledTotal++;
-  });
-
-  const totalCount = allBlocks.length || 1;
-  const masteryPct = Math.round(((secureTotal + practiceTotal * 0.5) / totalCount) * 100);
-  const gradeLabelText = maxGradeFilter === null
-    ? 'Alle Stufen (5–Q2)'
-    : (maxGradeFilter === 11 ? 'Bis EF (Kl. 11)' : maxGradeFilter === 12 ? 'Bis Q1 (Kl. 12)' : maxGradeFilter === 13 ? 'Bis Q2 (Kl. 13)' : `Bis Klasse ${maxGradeFilter}`);
-
-  const domainCardsHtml = domains.map(dom => {
-    const domBlocks = allBlocks.filter(b => getDomainRootId(b, nodeMap) === dom.id);
-    const dTotal = domBlocks.length || 1;
-    const dSecure = domBlocks.filter(b => getSelfCheckState(b.id) === 'secure').length;
-    const dPractice = domBlocks.filter(b => getSelfCheckState(b.id) === 'practice').length;
-    const dPct = Math.round(((dSecure + dPractice * 0.5) / dTotal) * 100);
-    const secW = (dSecure / dTotal) * 100;
-    const pracW = (dPractice / dTotal) * 100;
-    const isSel = statusDomainFilter === dom.id;
-
-    return `
-      <div class="domain-status-card ${isSel ? 'selected' : ''}" style="--dom-color:${dom.color}"
-           onclick="statusDomainFilter = (statusDomainFilter === '${dom.id}' ? 'all' : '${dom.id}'); renderStatusView();">
-        <div class="dom-card-top">
-          <span class="dom-card-title">${dom.title}</span>
-          <span class="dom-card-pct">${dPct}%</span>
-        </div>
-        <div class="stacked-bar">
-          <div class="bar-seg-secure" style="width:${secW}%"></div>
-          <div class="bar-seg-practice" style="width:${pracW}%"></div>
-        </div>
-        <div class="dom-card-meta">
-          <span>${dSecure} sicher · ${dPractice} in Übung</span>
-          <span>${domBlocks.length} Bausteine</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  // Themengebiete (Ebene 2) für die gewählten Filter aufbereiten
-  const topics = appData.nodes
-    .filter(n => n.level === 2 && isNodeAllowedByGrade(n))
-    .filter(t => statusDomainFilter === 'all' || getDomainRootId(t, nodeMap) === statusDomainFilter)
-    .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
-
-  const topicGroupsHtml = topics.map(topic => {
-    const kids = allBlocks
-      .filter(b => getAncestors(b.id).has(topic.id))
-      .filter(b => {
-        const st = getSelfCheckState(b.id);
-        if (statusStateFilter === 'open') return st === 'open';
-        if (statusStateFilter === 'practice') return st === 'practice';
-        if (statusStateFilter === 'secure') return st === 'secure';
-        if (statusStateFilter === 'with-content') return hasReadableContent(b);
-        return true;
-      })
-      .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
-
-    if (kids.length === 0) return '';
-
-    const groupSecure = kids.filter(k => getSelfCheckState(k.id) === 'secure').length;
-    const rowsHtml = kids.map(item => {
-      const st = getSelfCheckState(item.id);
-      const isExpanded = expandedCheckIds.has(item.id);
-      const hasContent = hasReadableContent(item);
-
-      const drawerHtml = isExpanded ? `
-        <div class="check-drawer">
-          <div class="selfcheck-prompt-box">
-            <strong>Selbstcheck-Leitfrage:</strong> Kannst du die zentrale Idee, Definition oder Rechenregel zu <em>„${item.title}“</em> ohne Hilfsmittel erklären und an einer Beispielaufgabe anwenden?
-          </div>
-          ${item.text && item.text.trim()
-            ? `<div class="selfcheck-content-box">${formatWikiText(item.text, null)}</div>`
-            : `<div class="selfcheck-content-box" style="color:var(--text-secondary); font-style:italic;">Für diesen Lernbaustein ist im Wissensraum noch kein Erklärtext hinterlegt.</div>`}
-          <div class="check-drawer-actions">
-            <button type="button" class="chip read-more" style="--node-color:${item.color}" onclick="openNodeFromStatus('${item.id}')">Im Wissensraum öffnen ↗</button>
-            ${(item.media || []).length > 0 ? `<button type="button" class="chip ggb" onclick="openNodeReader('${item.id}', 0)">⬡ Medien &amp; GeoGebra (${item.media.length})</button>` : ''}
-          </div>
-        </div>
-      ` : '';
-
-      return `
-        <div class="check-item-card" id="status-item-${item.id}" data-state="${st}">
-          <div class="check-item-main">
-            <div class="check-item-info">
-              <span class="grade-tag">${formatGradeBadge(item.minGrade)}</span>
-              <span class="check-item-title">${item.title}</span>
-              ${hasContent
-                ? `<span class="content-badge ready">Inhalt hinterlegt</span>`
-                : `<span class="content-badge open">Noch offen</span>`}
-            </div>
-            <div class="check-item-controls">
-              <button type="button" class="btn-secondary" onclick="toggleSelfCheckDetails('${item.id}')">
-                ${isExpanded ? 'Selbstcheck schließen ▲' : 'Selbstcheck prüfen ▼'}
-              </button>
-              <div class="state-segment" role="group" aria-label="Selbsteinschätzung für ${item.title}">
-                <button type="button" class="state-btn ${st === 'open' ? 'active' : ''}" data-target="open" onclick="setSelfCheckState('${item.id}', 'open')">Offen</button>
-                <button type="button" class="state-btn ${st === 'practice' ? 'active' : ''}" data-target="practice" onclick="setSelfCheckState('${item.id}', 'practice')">In Übung</button>
-                <button type="button" class="state-btn ${st === 'secure' ? 'active' : ''}" data-target="secure" onclick="setSelfCheckState('${item.id}', 'secure')">Sicher</button>
-              </div>
-            </div>
-          </div>
-          ${drawerHtml}
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <div class="topic-check-group" style="--grp-color:${topic.color}">
-        <div class="topic-group-header">
-          <div class="topic-group-title-wrap">
-            <span class="topic-dot"></span>
-            <span class="topic-group-title">${topic.title}</span>
-            <span class="grade-tag">${topic.domain || ''} · ${formatGradeBadge(topic.minGrade)}</span>
-          </div>
-          <span class="topic-group-stats">${groupSecure} / ${kids.length} sicher</span>
-        </div>
-        <div class="check-items-list">${rowsHtml}</div>
-      </div>
-    `;
-  }).join('');
-
-  container.innerHTML = `
-    <div class="status-hero">
-      <div class="status-hero-text">
-        <span class="status-eyebrow">Selbstüberprüfung · ${gradeLabelText}</span>
-        <h1>Individueller Ist-Zustand</h1>
-        <p>Prüfe deinen aktuellen Lernstand themenweise anhand der Leitfragen und Kerninhalte. Die Einschätzung gilt direkt für diese Übersicht – ganz ohne Login oder Session-Verwaltung.</p>
-      </div>
-      <div class="status-summary-kpis">
-        <div class="kpi-pill-card">
-          <div class="kpi-pill-val" style="color:var(--accent-sky)">${masteryPct}%</div>
-          <div class="kpi-pill-label">Ist-Stand</div>
-        </div>
-        <div class="kpi-pill-card">
-          <div class="kpi-pill-val" style="color:#2E8555">${secureTotal}</div>
-          <div class="kpi-pill-label">Sicher</div>
-        </div>
-        <div class="kpi-pill-card">
-          <div class="kpi-pill-val" style="color:#D48817">${practiceTotal}</div>
-          <div class="kpi-pill-label">In Übung</div>
-        </div>
-        <div class="kpi-pill-card">
-          <div class="kpi-pill-val" style="color:var(--text-secondary)">${openTotal}</div>
-          <div class="kpi-pill-label">Offen</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="domain-status-grid">${domainCardsHtml}</div>
-
-    <div class="status-toolbar">
-      <div class="status-filter-pills">
-        <button type="button" class="filter-pill-btn ${statusStateFilter === 'all' ? 'active' : ''}" onclick="statusStateFilter='all'; renderStatusView();">Alle (${allBlocks.length})</button>
-        <button type="button" class="filter-pill-btn ${statusStateFilter === 'open' ? 'active' : ''}" onclick="statusStateFilter='open'; renderStatusView();">Offen (${openTotal})</button>
-        <button type="button" class="filter-pill-btn ${statusStateFilter === 'practice' ? 'active' : ''}" onclick="statusStateFilter='practice'; renderStatusView();">In Übung (${practiceTotal})</button>
-        <button type="button" class="filter-pill-btn ${statusStateFilter === 'secure' ? 'active' : ''}" onclick="statusStateFilter='secure'; renderStatusView();">Sicher (${secureTotal})</button>
-        <button type="button" class="filter-pill-btn ${statusStateFilter === 'with-content' ? 'active' : ''}" onclick="statusStateFilter='with-content'; renderStatusView();">Mit Erklärtext (${contentFilledTotal})</button>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        ${statusDomainFilter !== 'all' ? `<button type="button" class="btn-secondary" onclick="statusDomainFilter='all'; renderStatusView();">Alle Gebiete zeigen</button>` : ''}
-        <button type="button" class="btn-ghost" onclick="resetSelfCheckState()">Einschätzung zurücksetzen</button>
-      </div>
-    </div>
-
-    ${topicGroupsHtml || `<div class="topic-check-group"><p style="color:var(--text-secondary);">Keine Lernbausteine für diese Filterauswahl gefunden.</p></div>`}
-  `;
-
-  renderMath(container);
-}
 
 /* =========================================================================
    STUFENFILTER & NAVIGATION
@@ -460,7 +235,7 @@ function setGradeFilter(val) {
         focusOverview();
       }
       renderAll();
-      if (activeAppView === 'ist-zustand') renderStatusView();
+      if (activeAppView === 'skilltree') renderSkilltreeView();
       return;
     }
   }
@@ -469,13 +244,13 @@ function setGradeFilter(val) {
     if (dom && !isNodeAllowedByGrade(dom)) {
       focusOverview();
       renderAll();
-      if (activeAppView === 'ist-zustand') renderStatusView();
+      if (activeAppView === 'skilltree') renderSkilltreeView();
       return;
     }
   }
 
   renderAll();
-  if (activeAppView === 'ist-zustand') renderStatusView();
+  if (activeAppView === 'skilltree') renderSkilltreeView();
   if (maxGradeFilter !== null) {
     showToast(`Stufenfilter: Bis ${val === '11' ? 'EF' : val === '12' ? 'Q1' : val === '13' ? 'Q2' : 'Klasse ' + val}`);
   }
@@ -727,7 +502,7 @@ function renderAll() {
   drawEdges(nodeMap);
   renderMath(nodesLayer);
   applyVisibilityFilter();
-  if (activeAppView === 'ist-zustand') renderStatusView();
+  if (activeAppView === 'skilltree') renderSkilltreeView();
 }
 
 function drawEdges(nodeMap) {
@@ -1002,11 +777,11 @@ function jumpToNode(nodeId) {
     renderAll();
   }
 
-  if (activeAppView === 'ist-zustand') {
+  if (activeAppView === 'skilltree') { selectedSkillId = nodeId; renderSkilltreeView(); return; } if (false) {
     statusDomainFilter = 'all';
     statusStateFilter = 'all';
     if (n.level >= 3) expandedCheckIds.add(n.id);
-    renderStatusView();
+    renderSkilltreeView();
     const rowEl = document.getElementById('status-item-' + n.id);
     if (rowEl) {
       rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1733,3 +1508,392 @@ function showToast(msg) {
 }
 
 init();
+
+
+/* =========================================================================
+   SKILLTREE: VORAUSSETZUNGEN & KOMBINATIONS-NETZ AB KLASSE 5
+   ========================================================================= */
+let skilltreeLevelFilter = 5; // Startet bei Klasse 5 ("Level 5 abschließen")
+let skilltreeDomainFilter = 'all';
+let selectedSkillId = null;
+
+function buildPrerequisiteGraph(nodes) {
+  const gradeNodes = nodes.filter(n => (n.minGrade || 5) <= skilltreeLevelFilter);
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const byTitle = new Map();
+  nodes.forEach(n => {
+    byTitle.set(n.title.toLowerCase(), n);
+    if (n.fullTitle) byTitle.set(n.fullTitle.toLowerCase(), n);
+  });
+
+  const edges = [];
+  const edgeSet = new Set();
+  const addEdge = (from, to, kind = 'tree', label = '') => {
+    if (!from || !to || from === to) return;
+    if (!byId.has(from) || !byId.has(to)) return;
+    const key = `${from}->${to}`;
+    if (edgeSet.has(key)) return;
+    edgeSet.add(key);
+    edges.push({ from, to, kind, label });
+  };
+
+  gradeNodes.forEach(n => {
+    if (n.parentId && byId.has(n.parentId) && (byId.get(n.parentId).minGrade || 5) <= skilltreeLevelFilter) {
+      addEdge(n.parentId, n.id, 'tree');
+    }
+  });
+
+  const linkRegex = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+  gradeNodes.forEach(n => {
+    if (!n.text) return;
+    let m;
+    while ((m = linkRegex.exec(n.text)) !== null) {
+      const targetTitle = (m[2] || m[1]).trim().toLowerCase();
+      const targetNode = byTitle.get(targetTitle);
+      if (targetNode && (targetNode.minGrade || 5) <= skilltreeLevelFilter) {
+        addEdge(targetNode.id, n.id, 'combo', 'Voraussetzung');
+      }
+    }
+  });
+
+  const comboDefs = [
+    {
+      id: 'combo-k5-rechenterme',
+      title: 'Kombi: Terme & Rechengesetze anwenden',
+      domain: 'Algebra',
+      rootDomainId: 'arithmetik-algebra',
+      minGrade: 5,
+      summary: 'Verbindet Grundrechenarten, Kommutativ-, Assoziativ- und Distributivgesetz mit Rechentermen und Zahlenbereichen (ℕ, ℤ) zum sicheren Termumformen in Klasse 5.',
+      reqIds: ['zahlenbereiche', 'natuerliche-zahlen', 'ganze-zahlen', 'grundrechenarten-und-gesetze', 'addition', 'subtraktion', 'multiplikation', 'division', 'schriftliche-division', 'kommutativgesetz', 'assoziativgesetz', 'distributivgesetz', 'rechenterme', 'potenzschreibweise']
+    },
+    {
+      id: 'combo-k5-flaechen-koerper',
+      title: 'Kombi: Flächen, Netze & Quader-Volumen',
+      domain: 'Geometrie',
+      rootDomainId: 'geometrie',
+      minGrade: 5,
+      summary: 'Kombiniert ebene Figuren, Koordinatensystem und Zerlegungs-/Ergänzungsstrategien mit Schrägbildern, Netzen und Quader-Volumen/-Oberfläche als Abschluss-Check für Klasse 5.',
+      reqIds: ['grundlegende-definitionen', 'punkt', 'gerade', 'ebene', 'beziehungen', 'lagebeziehung-und-symmetrie', 'parallelitaet', 'orthogonolaitaet', 'achsensymmetrie', 'ebene-figuren', 'strecke', 'vierecke', 'kartesisches-koordinatensystem', 'umfang-und-flaecheninhalt', 'zerlegungs-und-ergaenzungsstrategien-zur-flaechenbestimmung', 'abbildungen', 'verschiebungen-drehungen-punkt-und-achsenspiegelung', 'koerper', 'quader', 'schraegbilder-und-netze', 'oberflaecheninhalt-und-volumen']
+    },
+    {
+      id: 'combo-k5-daten-auswerten',
+      title: 'Kombi: Daten erheben & Säulendiagramme lesen',
+      domain: 'Stochastik',
+      rootDomainId: 'stochastik',
+      minGrade: 5,
+      summary: 'Verknüpft Datenerhebung, Urlisten und Strichlisten mit übersichtlichen Säulendiagrammen als Basis für Häufigkeiten und Mittelwerte ab Klasse 6.',
+      reqIds: ['statistische-daten', 'datenerhebung', 'urlisten', 'strichlisten', 'darstellungen', 'saeulendiagramme']
+    },
+    {
+      id: 'combo-k5-abschluss',
+      title: 'Level-5-Abschluss: Basis-Fundament komplett',
+      domain: 'Fächerübergreifend',
+      rootDomainId: 'arithmetik-algebra',
+      minGrade: 5,
+      summary: 'Gesamtziel für den Abschluss von Klasse 5: Sicheres Rechnen in ℕ und ℤ, Term- & Gesetzesverständnis, geometrische Grundkonstruktionen/Flächen/Quader sowie einfache Datenauswertung.',
+      reqIds: ['combo-k5-rechenterme', 'combo-k5-flaechen-koerper', 'combo-k5-daten-auswerten']
+    }
+  ];
+
+  const downstreamNodes = nodes
+    .filter(n => (n.minGrade || 5) > skilltreeLevelFilter && (n.minGrade || 5) <= Math.min(13, skilltreeLevelFilter + 2))
+    .slice(0, 12);
+
+  const allSkillItems = [];
+  gradeNodes.forEach(n => {
+    const rootId = getDomainRootId(n, byId);
+    allSkillItems.push({
+      ...n,
+      rootDomainId: rootId,
+      isCombo: false,
+      isFollowup: false,
+      prereqIds: n.parentId && byId.has(n.parentId) ? [n.parentId] : []
+    });
+  });
+
+  if (skilltreeLevelFilter === 5) {
+    comboDefs.forEach(c => {
+      const validReqs = c.reqIds.filter(rid => byId.has(rid) || comboDefs.some(x => x.id === rid));
+      const palette = APPLE_DOMAIN_PALETTES[c.rootDomainId] || APPLE_DOMAIN_PALETTES['arithmetik-algebra'];
+      allSkillItems.push({
+        id: c.id,
+        title: c.title,
+        domain: c.domain,
+        rootDomainId: c.rootDomainId,
+        minGrade: c.minGrade,
+        level: 4,
+        text: c.summary,
+        color: palette[2] || '#2B6CB0',
+        isCombo: true,
+        isFollowup: false,
+        prereqIds: validReqs
+      });
+      validReqs.forEach(rid => addEdge(rid, c.id, 'combo', 'Kombiniert'));
+    });
+  }
+
+  const itemById = new Map(allSkillItems.map(item => [item.id, item]));
+  downstreamNodes.forEach(dn => {
+    const rootId = getDomainRootId(dn, byId);
+    const parentInGrade = dn.parentId && itemById.has(dn.parentId) ? dn.parentId : null;
+    const domainAnchor = allSkillItems.find(x => !x.isCombo && !x.isFollowup && x.rootDomainId === rootId && x.level === 2);
+    const sourceId = parentInGrade || (domainAnchor ? domainAnchor.id : null);
+    if (sourceId) {
+      allSkillItems.push({
+        ...dn,
+        rootDomainId: rootId,
+        isCombo: false,
+        isFollowup: true,
+        prereqIds: [sourceId]
+      });
+      addEdge(sourceId, dn.id, 'followup', `Baut auf Kl. ${skilltreeLevelFilter} auf`);
+    }
+  });
+
+  const incomingMap = new Map();
+  const outgoingMap = new Map();
+  allSkillItems.forEach(it => {
+    incomingMap.set(it.id, new Set(it.prereqIds || []));
+    outgoingMap.set(it.id, new Set());
+  });
+  edges.forEach(e => {
+    if (!incomingMap.has(e.to)) incomingMap.set(e.to, new Set());
+    if (!outgoingMap.has(e.from)) outgoingMap.set(e.from, new Set());
+    incomingMap.get(e.to).add(e.from);
+    outgoingMap.get(e.from).add(e.to);
+  });
+
+  allSkillItems.forEach(it => {
+    it.requires = Array.from(incomingMap.get(it.id) || []);
+    it.unlocks = Array.from(outgoingMap.get(it.id) || []);
+  });
+
+  return { items: allSkillItems, edges };
+}
+
+function getSkilltreeGradeLabel(g) {
+  if (g === 11) return 'EF (Kl. 11)';
+  if (g === 12) return 'Q1 (Kl. 12)';
+  if (g === 13) return 'Q2 (Kl. 13)';
+  return `Klasse ${g}`;
+}
+
+function renderSkilltreeView() {
+  const container = document.getElementById('skilltreeContainer');
+  if (!container) return;
+
+  const { items, edges } = buildPrerequisiteGraph(appData.nodes);
+  const itemMap = new Map(items.map(i => [i.id, i]));
+
+  const filteredItems = items.filter(it => {
+    if (skilltreeDomainFilter === 'all') return true;
+    return it.rootDomainId === skilltreeDomainFilter;
+  });
+
+  const filteredIds = new Set(filteredItems.map(i => i.id));
+  const filteredEdges = edges.filter(e => filteredIds.has(e.from) && filteredIds.has(e.to));
+
+  const tier0 = filteredItems.filter(i => !i.isCombo && !i.isFollowup && (i.level === 1 || i.level === 2));
+  const tier1 = filteredItems.filter(i => !i.isCombo && !i.isFollowup && i.level >= 3);
+  const tier2 = filteredItems.filter(i => i.isCombo);
+  const tier3 = filteredItems.filter(i => i.isFollowup);
+
+  const columns = [
+    { key: 't0', title: '1. Themenbereiche & Basis', subtitle: `Struktur bis ${getSkilltreeGradeLabel(skilltreeLevelFilter)}`, list: tier0 },
+    { key: 't1', title: '2. Einzelne Lernbausteine', subtitle: `Notwendige Skills in ${getSkilltreeGradeLabel(skilltreeLevelFilter)}`, list: tier1 },
+    { key: 't2', title: '3. Skill-Kombinationen', subtitle: `Zusammenspiel für Abschluss Level ${skilltreeLevelFilter}`, list: tier2 }
+  ];
+  if (tier3.length > 0) {
+    columns.push({
+      key: 't3',
+      title: '4. Aufbau in Folgestufen',
+      subtitle: 'Wofür diese Basis später gebraucht wird',
+      list: tier3
+    });
+  }
+
+  const activeSkill = selectedSkillId && itemMap.has(selectedSkillId)
+    ? itemMap.get(selectedSkillId)
+    : (tier2[tier2.length - 1] || tier2[0] || tier1[0] || null);
+
+  if (activeSkill) selectedSkillId = activeSkill.id;
+
+  const relatedIds = new Set();
+  if (activeSkill) {
+    relatedIds.add(activeSkill.id);
+    (activeSkill.requires || []).forEach(id => relatedIds.add(id));
+    (activeSkill.unlocks || []).forEach(id => relatedIds.add(id));
+  }
+
+  const gradeOptions = [5, 6, 7, 8, 9, 10, 11, 12, 13].map(g =>
+    `<option value="${g}" ${skilltreeLevelFilter === g ? 'selected' : ''}>Level / ${getSkilltreeGradeLabel(g)} abschließen</option>`
+  ).join('');
+
+  const domains = appData.nodes.filter(n => n.level === 1);
+  const domainTabsHtml = [
+    `<button type="button" class="st-domain-pill ${skilltreeDomainFilter === 'all' ? 'active' : ''}" onclick="skilltreeDomainFilter='all'; renderSkilltreeView();">Alle Gebiete</button>`,
+    ...domains.map(d => `
+      <button type="button" class="st-domain-pill ${skilltreeDomainFilter === d.id ? 'active' : ''}"
+              style="--st-accent:${d.color}"
+              onclick="skilltreeDomainFilter='${d.id}'; renderSkilltreeView();">
+        <span class="st-dot" style="background:${d.color}"></span>${d.title}
+      </button>
+    `)
+  ].join('');
+
+  const comboCount = filteredItems.filter(i => i.isCombo).length;
+  const singleCount = filteredItems.filter(i => !i.isCombo && !i.isFollowup).length;
+
+  const colsHtml = columns.map(col => {
+    const cardsHtml = col.list.map(node => {
+      const isSelected = activeSkill && activeSkill.id === node.id;
+      const isRelated = relatedIds.has(node.id);
+      const dimClass = activeSkill && !isRelated ? 'st-dimmed' : '';
+      const reqCount = (node.requires || []).length;
+      const unlCount = (node.unlocks || []).length;
+      const badgeText = formatGradeBadge(node.minGrade);
+
+      return `
+        <div class="st-node-card ${node.isCombo ? 'is-combo' : ''} ${node.isFollowup ? 'is-followup' : ''} ${isSelected ? 'selected' : ''} ${isRelated && !isSelected ? 'related' : ''} ${dimClass}"
+             id="st-node-${node.id}"
+             style="--st-color:${node.color || '#2B6CB0'}"
+             onclick="selectedSkillId='${node.id}'; renderSkilltreeView();">
+          <div class="st-node-top">
+            <span class="st-node-domain">${node.domain || ''}</span>
+            <span class="st-node-grade">${badgeText}</span>
+          </div>
+          <div class="st-node-title">${node.title}</div>
+          <div class="st-node-counters">
+            <span>← ${reqCount} Voraussetzung${reqCount === 1 ? '' : 'en'}</span>
+            <span>→ ${unlCount} Folge-Skill${unlCount === 1 ? '' : 's'}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="st-column" data-col="${col.key}">
+        <div class="st-col-header">
+          <div class="st-col-title">${col.title}</div>
+          <div class="st-col-sub">${col.subtitle} · ${col.list.length}</div>
+        </div>
+        <div class="st-col-body">${cardsHtml || '<div class="st-empty">Keine Knoten in dieser Spalte</div>'}</div>
+      </div>
+    `;
+  }).join('');
+
+  const inspectorHtml = activeSkill ? (() => {
+    const reqItems = (activeSkill.requires || []).map(id => itemMap.get(id)).filter(Boolean);
+    const unlItems = (activeSkill.unlocks || []).map(id => itemMap.get(id)).filter(Boolean);
+    const descText = activeSkill.text && activeSkill.text.trim()
+      ? formatWikiText(activeSkill.text, null)
+      : `<p style="color:var(--text-secondary);">Für diesen Baustein ist im Wissensraum noch kein ausführlicher Text hinterlegt.</p>`;
+
+    return `
+      <aside class="st-inspector" style="--st-color:${activeSkill.color || '#2B6CB0'}">
+        <div class="st-insp-head">
+          <span class="st-insp-tag">${activeSkill.isCombo ? 'Kombinations-Voraussetzung' : (activeSkill.isFollowup ? 'Anschluss-Baustein' : 'Einzel-Voraussetzung')}</span>
+          <span class="grade-tag">${formatGradeBadge(activeSkill.minGrade)}</span>
+        </div>
+        <h3>${activeSkill.title}</h3>
+        <div class="st-insp-desc">${descText}</div>
+
+        <div class="st-insp-block">
+          <div class="st-insp-label">Benötigte Voraussetzungen (${reqItems.length})</div>
+          <div class="st-chip-list">
+            ${reqItems.length > 0
+              ? reqItems.map(r => `<button type="button" class="st-link-chip" onclick="selectedSkillId='${r.id}'; renderSkilltreeView();">← ${r.title}</button>`).join('')
+              : `<span class="st-muted">Direkter Einstiegspunkt auf dieser Stufe</span>`}
+          </div>
+        </div>
+
+        <div class="st-insp-block">
+          <div class="st-insp-label">Wird kombiniert / benötigt für (${unlItems.length})</div>
+          <div class="st-chip-list">
+            ${unlItems.length > 0
+              ? unlItems.map(u => `<button type="button" class="st-link-chip" onclick="selectedSkillId='${u.id}'; renderSkilltreeView();">→ ${u.title}</button>`).join('')
+              : `<span class="st-muted">Abschlussknoten in der aktuellen Auswahl</span>`}
+          </div>
+        </div>
+
+        ${!activeSkill.isCombo
+          ? `<button type="button" class="btn-primary st-open-wiki-btn" onclick="switchAppView('wissensraum'); jumpToNode('${activeSkill.id}');">Im Wissensraum öffnen ↗</button>`
+          : ''}
+      </aside>
+    `;
+  })() : '';
+
+  container.innerHTML = `
+    <div class="st-header-bar">
+      <div class="st-intro">
+        <span class="st-eyebrow">Voraussetzungs- &amp; Kombinations-Skilltree</span>
+        <h1>Welche Skills werden gebraucht, um ${getSkilltreeGradeLabel(skilltreeLevelFilter)} abzuschließen?</h1>
+        <p>Klicke auf einen Skill oder eine Kombination, um notwendige Voraussetzungen (links) und darauf aufbauende Skills / Kombinationen (rechts) hervorzuheben.</p>
+      </div>
+      <div class="st-controls-box">
+        <label class="st-level-picker">
+          <span>Ziel-Abschluss</span>
+          <select onchange="skilltreeLevelFilter = parseInt(this.value, 10); selectedSkillId = null; renderSkilltreeView();">
+            ${gradeOptions}
+          </select>
+        </label>
+        <div class="st-stats-row">
+          <span><strong>${singleCount}</strong> Bausteine</span>
+          <span>·</span>
+          <span><strong>${comboCount}</strong> Kombinationen</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="st-filter-strip">${domainTabsHtml}</div>
+
+    <div class="st-workspace">
+      <div class="st-board-wrap" id="stBoardWrap">
+        <svg class="st-svg-layer" id="stSvgLayer"></svg>
+        <div class="st-columns-grid" id="stColumnsGrid">${colsHtml}</div>
+      </div>
+      ${inspectorHtml}
+    </div>
+  `;
+
+  renderMath(container);
+  requestAnimationFrame(() => drawSkilltreeConnectors(filteredEdges, activeSkill ? activeSkill.id : null, relatedIds));
+}
+
+function drawSkilltreeConnectors(edges, activeId, relatedIds) {
+  const wrap = document.getElementById('stBoardWrap');
+  const svg = document.getElementById('stSvgLayer');
+  if (!wrap || !svg) return;
+
+  svg.setAttribute('viewBox', `0 0 ${wrap.scrollWidth} ${wrap.scrollHeight}`);
+  svg.style.width = wrap.scrollWidth + 'px';
+  svg.style.height = wrap.scrollHeight + 'px';
+  svg.innerHTML = '';
+
+  const wrapRect = wrap.getBoundingClientRect();
+
+  edges.forEach(e => {
+    const elFrom = document.getElementById('st-node-' + e.from);
+    const elTo = document.getElementById('st-node-' + e.to);
+    if (!elFrom || !elTo) return;
+
+    const r1 = elFrom.getBoundingClientRect();
+    const r2 = elTo.getBoundingClientRect();
+
+    const x1 = r1.right - wrapRect.left + wrap.scrollLeft;
+    const y1 = r1.top + r1.height / 2 - wrapRect.top + wrap.scrollTop;
+    const x2 = r2.left - wrapRect.left + wrap.scrollLeft;
+    const y2 = r2.top + r2.height / 2 - wrapRect.top + wrap.scrollTop;
+
+    const dx = Math.max(40, Math.abs(x2 - x1) * 0.48);
+    const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+    const isHighlighted = activeId && relatedIds.has(e.from) && relatedIds.has(e.to) && (e.from === activeId || e.to === activeId);
+    const isDimmed = activeId && !isHighlighted;
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', `st-connector ${e.kind === 'combo' ? 'is-combo-edge' : ''} ${isHighlighted ? 'highlighted' : ''} ${isDimmed ? 'dimmed' : ''}`);
+    svg.appendChild(path);
+  });
+}
