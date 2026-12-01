@@ -193,10 +193,11 @@ function switchAppView(targetView) {
   const stView = document.getElementById('skilltreeView');
   if (targetView === 'skilltree') {
     if (stView) stView.classList.remove('hidden');
-    renderSkilltreeView();
+    renderSkilltreeView(!stHasInitializedCamera);
   } else {
     if (stView) stView.classList.add('hidden');
     updateTransform();
+    updateHudContext();
   }
   syncViewGlider();
 }
@@ -205,7 +206,7 @@ function handleBrandClick() {
   if (activeAppView === 'skilltree') {
     skilltreeDomainFilter = 'all';
     selectedSkillId = null;
-    renderSkilltreeView();
+    renderSkilltreeView(true);
   } else {
     focusOverview();
   }
@@ -214,7 +215,7 @@ function handleBrandClick() {
 window.addEventListener('resize', () => {
   syncInfiniteGrid();
   syncViewGlider();
-  if (activeAppView === 'skilltree') renderSkilltreeView();
+  if (activeAppView === 'skilltree') syncStInfiniteGrid();
 });
 
 /* =========================================================================
@@ -701,6 +702,10 @@ function focusAt(worldX, worldY, targetScale, screenOffsetY = 0) {
 }
 
 function focusOverview() {
+  if (activeAppView === 'skilltree') {
+    focusSkilltreeOverview();
+    return;
+  }
   viewLevel = 'macro';
   activeDomainId = null;
   activeTopicId = null;
@@ -778,7 +783,16 @@ function jumpToNode(nodeId) {
     renderAll();
   }
 
-  if (activeAppView === 'skilltree') { selectedSkillId = nodeId; renderSkilltreeView(); return; } if (false) {
+  if (activeAppView === 'skilltree') {
+    const target = appData.nodes.find(x => x.id === nodeId);
+    if (target && skilltreeLevelFilter !== 'all' && (target.minGrade || 5) > skilltreeLevelFilter) {
+      skilltreeLevelFilter = Math.min(13, target.minGrade || 5);
+    }
+    selectedSkillId = nodeId;
+    renderSkilltreeView(false);
+    focusSkilltreeNode(nodeId, 0.85);
+    return;
+  } if (false) {
     statusDomainFilter = 'all';
     statusStateFilter = 'all';
     if (n.level >= 3) expandedCheckIds.add(n.id);
@@ -832,6 +846,11 @@ function zoomAroundScreenPoint(factor, screenX, screenY) {
 }
 
 function stepZoom(factor) {
+  if (activeAppView === 'skilltree') {
+    const stVp = document.getElementById('stViewport');
+    if (stVp) stZoomAroundScreenPoint(factor, stVp.clientWidth / 2, stVp.clientHeight / 2);
+    return;
+  }
   zoomAroundScreenPoint(factor, viewport.clientWidth / 2, viewport.clientHeight / 2);
 }
 
@@ -1512,12 +1531,19 @@ init();
 
 
 /* =========================================================================
-   SKILLTREE: VERTIKALER AUFBAU, NIVEAU-GRENZEN & RÄUMLICHE STÜTZE
+   SKILLTREE: ORGANISCHES WACHSTUM VON UNTEN NACH OBEN + ZOOM & PAN CANVAS
    ========================================================================= */
-let skilltreeLevelFilter = 7; // Standard: Niveaus 5–7 + Ausblick auf zukünftige Grundlagen (oder 'all')
+let skilltreeLevelFilter = 'all'; // Standard: Gesamter Baum (Kl. 5 unten bis Q2 oben)
 let skilltreeDomainFilter = 'all';
 let selectedSkillId = null;
-let lastSkilltreeRenderState = { edges: [], activeId: null, upstreamIds: new Set(), downstreamIds: new Set() };
+let stInspectorOpen = true;
+
+// Eigener Zoom- & Pan-Kamerazustand für den Skilltree-Canvas (identisch zum Wissensraum)
+let stScale = 0.42, stPanX = 0, stPanY = 0;
+let stHasInitializedCamera = false;
+let stWorldBounds = { minX: -1200, maxX: 1200, minY: -2400, maxY: 300 };
+let stLayoutPositions = new Map(); // id -> { x, y, width, height }
+let stCanvasEventsBound = false;
 
 const PILLAR_ORDER = ['arithmetik-algebra', 'geometrie', 'analysis', 'stochastik'];
 const PILLAR_LABELS = {
@@ -1549,7 +1575,7 @@ function getLevelMilestoneDefs() {
       domain: 'Algebra',
       rootDomainId: 'arithmetik-algebra',
       minGrade: 5,
-      summary: 'Meilenstein für den Abschluss von Niveau Klasse 5: Sicheres Rechnen in ℕ und ℤ, Rechengesetze (Kommutativ-, Assoziativ-, Distributivgesetz) und Rechenterme als tragende Stütze für Variablen und Gleichungen.',
+      summary: 'Wurzel-Abschluss Klasse 5: Sicheres Rechnen in ℕ und ℤ, Rechengesetze und Rechenterme als tragende Stütze für Variablen und Gleichungen.',
       reqIds: ['zahlenbereiche', 'natuerliche-zahlen', 'ganze-zahlen', 'grundrechenarten-und-gesetze', 'addition', 'subtraktion', 'multiplikation', 'division', 'schriftliche-division', 'kommutativgesetz', 'assoziativgesetz', 'distributivgesetz', 'rechenterme', 'potenzschreibweise']
     },
     {
@@ -1558,7 +1584,7 @@ function getLevelMilestoneDefs() {
       domain: 'Geometrie',
       rootDomainId: 'geometrie',
       minGrade: 5,
-      summary: 'Meilenstein für Niveau Klasse 5: Grundbegriffe, Koordinatensystem, Flächenberechnung sowie Schrägbilder, Netze und Quader als Fundament für Dreiecke, Prismen und Konstruktionen.',
+      summary: 'Wurzel-Abschluss Klasse 5: Grundbegriffe, Koordinatensystem, Flächen sowie Schrägbilder, Netze und Quader als Basis für Dreiecke und Körper.',
       reqIds: ['grundlegende-definitionen', 'punkt', 'gerade', 'ebene', 'beziehungen', 'lagebeziehung-und-symmetrie', 'parallelitaet', 'orthogonolaitaet', 'achsensymmetrie', 'ebene-figuren', 'strecke', 'vierecke', 'kartesisches-koordinatensystem', 'umfang-und-flaecheninhalt', 'zerlegungs-und-ergaenzungsstrategien-zur-flaechenbestimmung', 'abbildungen', 'verschiebungen-drehungen-punkt-und-achsenspiegelung', 'koerper', 'quader', 'schraegbilder-und-netze', 'oberflaecheninhalt-und-volumen']
     },
     {
@@ -1567,7 +1593,7 @@ function getLevelMilestoneDefs() {
       domain: 'Stochastik',
       rootDomainId: 'stochastik',
       minGrade: 5,
-      summary: 'Meilenstein für Niveau Klasse 5: Urlisten, Strichlisten und Säulendiagramme als Grundlage für relative Häufigkeiten, Kennwerte und Wahrscheinlichkeitsrechnung.',
+      summary: 'Wurzel-Abschluss Klasse 5: Urlisten, Strichlisten und Säulendiagramme als Basis für relative Häufigkeiten und Wahrscheinlichkeit.',
       reqIds: ['statistische-daten', 'datenerhebung', 'urlisten', 'strichlisten', 'darstellungen', 'saeulendiagramme']
     },
     {
@@ -1576,7 +1602,7 @@ function getLevelMilestoneDefs() {
       domain: 'Übergreifend',
       rootDomainId: 'arithmetik-algebra',
       minGrade: 6,
-      summary: 'Schließt Niveau Klasse 6 ab: Rechnen mit rationalen Zahlen, Dreiecke/Kreise/Winkel sowie Häufigkeiten, Mittelwert und erste Zufallsexperimente.',
+      summary: 'Schwelle nach Klasse 6: Rechnen mit rationalen Zahlen, Dreiecke/Kreise/Winkel sowie Häufigkeiten, Mittelwert und erste Zufallsexperimente.',
       reqIds: ['rationale-zahlen', 'zehnerpotenzschreibweise', 'dreiecke', 'kreise', 'winkel', 'punktsymmetrie', 'arithmetisches-mittel', 'relative-und-absolute-haeufigkeiten', 'wahrscheinlichkeit']
     },
     {
@@ -1585,7 +1611,7 @@ function getLevelMilestoneDefs() {
       domain: 'Übergreifend',
       rootDomainId: 'analysis',
       minGrade: 7,
-      summary: 'Zentrale Mittelstufen-Schwelle (Kl. 7): Termumformung, lineare Gleichungen, lineare Funktionen sowie Kongruenz-/Winkelsätze und Baumdiagramme.',
+      summary: 'Mittelstufen-Schwelle (Kl. 7): Termumformung, lineare Gleichungen, lineare Funktionen sowie Kongruenz-/Winkelsätze und Baumdiagramme.',
       reqIds: ['variablen', 'termumformung', 'lineare-gleichungen', 'lineare-funktionen', 'funktionsgleichung-lin', 'kongruenzsaetze', 'satz-des-thales', 'baumdiagramm']
     },
     {
@@ -1594,7 +1620,7 @@ function getLevelMilestoneDefs() {
       domain: 'Übergreifend',
       rootDomainId: 'analysis',
       minGrade: 8,
-      summary: 'Schließt Niveau Klasse 8 ab: Wurzeln & reelle Zahlen, lineare Gleichungssysteme, quadratische Funktionen (Normal-/Scheitelpunktsform) und Urnenmodelle.',
+      summary: 'Schwelle nach Klasse 8: Wurzeln & reelle Zahlen, lineare Gleichungssysteme, quadratische Funktionen und Urnenmodelle.',
       reqIds: ['reelle-zahlen', 'wurzelgesetze', 'lineare-gleichungssysteme', 'quadratische-funktionen', 'scheitelpunktsform', 'normalform', 'urnenmodelle-ziehen-mit-und-ohne-zuruecklegen']
     },
     {
@@ -1603,7 +1629,7 @@ function getLevelMilestoneDefs() {
       domain: 'Übergreifend',
       rootDomainId: 'geometrie',
       minGrade: 9,
-      summary: 'Schließt Niveau Klasse 9 ab: Potenzgesetze, quadratische Gleichungen, Satz des Pythagoras, Ähnlichkeit und bedingte Wahrscheinlichkeit.',
+      summary: 'Schwelle nach Klasse 9: Potenzgesetze, quadratische Gleichungen, Satz des Pythagoras, Ähnlichkeit und bedingte Wahrscheinlichkeit.',
       reqIds: ['potenzgesetze', 'quadratische-gleichungen', 'faktorisierte-form', 'satz-des-pythagoras', 'zentrische-streckung-aehnlichkeit', 'bedingte-wahrscheinlichkeit', 'vierfeldertafel']
     },
     {
@@ -1612,7 +1638,7 @@ function getLevelMilestoneDefs() {
       domain: 'Sek I Abschluss',
       rootDomainId: 'analysis',
       minGrade: 10,
-      summary: 'Übergang in die gymnasiale Oberstufe (EF): Exponentialfunktionen & Logarithmen, Trigonometrie (Sinus, Kosinus, Tangens) und Potenzfunktionen.',
+      summary: 'Übergang in die Oberstufe (EF): Exponentialfunktionen & Logarithmen, Trigonometrie (Sinus, Kosinus, Tangens) und Potenzfunktionen.',
       reqIds: ['exponentialfunktionen', 'exponentialgleichungen', 'logarithmieren-als-umkehrung-des-potenzierens', 'potenzfunktionen', 'sinus', 'kosinus', 'tangens']
     },
     {
@@ -1621,7 +1647,7 @@ function getLevelMilestoneDefs() {
       domain: 'Oberstufe EF',
       rootDomainId: 'analysis',
       minGrade: 11,
-      summary: 'Fundament der Qualifikationsphase: Differentialrechnung (Ableitungsbegriff & Extrempunkte), Vektoren/Geraden im Raum und Erwartungswert/Standardabweichung.',
+      summary: 'Fundament der Qualifikationsphase: Differentialrechnung, Vektoren/Geraden im Raum und Erwartungswert/Standardabweichung.',
       reqIds: ['ganzrationale-funktionen', 'grundlagen-des-ableitungsbegriffs', 'ableitungsregeln-potenz-summen-faktorregel', 'extrempunkte', 'koordinatisierungen-des-raumes-punkte-ortsvektoren-vektoren', 'geraden-und-strecken-in-parameterform', 'erwartungswert', 'standardabweichung']
     },
     {
@@ -1635,11 +1661,11 @@ function getLevelMilestoneDefs() {
     },
     {
       id: 'milestone-k13-abitur',
-      title: 'Levelgrenze Q2 (Kl. 13) · Abitur-Gesamtfundament',
+      title: 'Baumkrone Q2 (Kl. 13) · Abitur-Gesamtfundament',
       domain: 'Abitur Q2',
       rootDomainId: 'analysis',
       minGrade: 13,
-      summary: 'Vollständiges Abitur-Niveau: Funktionsscharen, Rotationskörper, Abstände im Raum, Normalverteilung und Hypothesentests.',
+      summary: 'Höchste Ausbaustufe (Abitur Q2): Funktionsscharen, Rotationskörper, Abstände im Raum, Normalverteilung und Hypothesentests.',
       reqIds: ['funktionsscharen', 'volumina-von-rotationskoerpern', 'abstaende-zwischen-punkt-gerade-und-ebene', 'normalverteilung', 'hypothesentesten']
     }
   ];
@@ -1656,7 +1682,6 @@ function buildPrerequisiteGraph(nodes) {
     if (n.fullTitle) byTitle.set(n.fullTitle.toLowerCase(), n);
   });
 
-  // Alle relevanten Knoten bis zum gewählten Niveau + zukünftige Grundlagen (bis +2 Stufen)
   const activeNodes = nodes.filter(n => (n.minGrade || 5) <= futureMaxGrade);
   const activeIdSet = new Set(activeNodes.map(n => n.id));
 
@@ -1670,16 +1695,16 @@ function buildPrerequisiteGraph(nodes) {
     }
   };
 
-  // 1. Strukturelle Baum-Kanten (Stützpfeiler -> untergeordneter Baustein)
+  // 1. Strukturelle Baum-Kanten (Wurzel/Stamm unten -> untergeordnete Äste darüber)
   activeNodes.forEach(n => {
     if (n.parentId && activeIdSet.has(n.parentId)) {
       const parentNode = byId.get(n.parentId);
       const isFutureSupport = (parentNode.minGrade || 5) <= maxSelectedGrade && (n.minGrade || 5) > maxSelectedGrade;
-      addEdge(n.parentId, n.id, isFutureSupport ? 'future-support' : 'tree', isFutureSupport ? 'Stützt Folge-Niveau' : 'Teilgebiet');
+      addEdge(n.parentId, n.id, isFutureSupport ? 'future-support' : 'tree', isFutureSupport ? 'Wächst in Folge-Niveau' : 'Teilgebiet');
     }
   });
 
-  // 2. Inhaltliche Voraussetzungs-Verweise [[...]] aus den Bausteintexten
+  // 2. Inhaltliche Voraussetzungs-Verweise [[...]]
   const linkRegex = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
   activeNodes.forEach(n => {
     if (!n.text) return;
@@ -1688,7 +1713,6 @@ function buildPrerequisiteGraph(nodes) {
       const targetTitle = (m[2] || m[1]).trim().toLowerCase();
       const targetNode = byTitle.get(targetTitle);
       if (targetNode && activeIdSet.has(targetNode.id)) {
-        // Ältere oder gleichstufige Grundlage stützt den nachgelagerten Baustein
         const gFrom = targetNode.minGrade || 5;
         const gTo = n.minGrade || 5;
         if (gFrom <= gTo) {
@@ -1713,7 +1737,7 @@ function buildPrerequisiteGraph(nodes) {
     });
   });
 
-  // 3. Levelgrenzen-Meilensteine für jedes angezeigte Niveau bis maxSelectedGrade
+  // 3. Levelgrenzen-Meilensteine
   const milestones = getLevelMilestoneDefs().filter(ms => ms.minGrade <= maxSelectedGrade);
   milestones.forEach(ms => {
     const validReqs = ms.reqIds.filter(rid => activeIdSet.has(rid));
@@ -1733,7 +1757,7 @@ function buildPrerequisiteGraph(nodes) {
     });
     validReqs.forEach(rid => addEdge(rid, ms.id, 'milestone', `Levelgrenze Kl. ${ms.minGrade}`));
 
-    // Verbinde Levelgrenze als räumliche Stütze mit den zentralen zukünftigen Grundlagen der direkt folgenden Stufe!
+    // Verbinde Levelgrenze nach oben mit den zentralen zukünftigen Grundlagen der direkt folgenden Stufe
     const nextGrade = ms.minGrade + 1;
     if (nextGrade <= futureMaxGrade) {
       const nextStageRoots = allSkillItems.filter(it =>
@@ -1748,7 +1772,6 @@ function buildPrerequisiteGraph(nodes) {
     }
   });
 
-  // 4. Incoming & Outgoing Maps aufbauen
   const itemIds = new Set(allSkillItems.map(i => i.id));
   const validEdges = edges.filter(e => itemIds.has(e.from) && itemIds.has(e.to));
 
@@ -1766,41 +1789,6 @@ function buildPrerequisiteGraph(nodes) {
   allSkillItems.forEach(it => {
     it.requires = Array.from(incomingMap.get(it.id) || []);
     it.unlocks = Array.from(outgoingMap.get(it.id) || []);
-  });
-
-  // 5. Räumliche Stütz-Sortierung (Spatial Support Order) pro Niveau und Fachsäule:
-  // Jedes Element erhält einen horizontalen Stütz-Index (supportWeight), sodass zukünftige Grundlagen
-  // gezielt unterhalb ihrer tragenden Voraussetzungen angeordnet werden.
-  const supportWeight = new Map();
-  PILLAR_ORDER.forEach((domId, pIdx) => {
-    const domRoots = allSkillItems
-      .filter(it => it.rootDomainId === domId && it.level === 2 && !it.isMilestone)
-      .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
-    domRoots.forEach((r, rIdx) => {
-      supportWeight.set(r.id, pIdx * 1000 + (rIdx + 1) * 40);
-    });
-  });
-
-  // Top-Down nach Klassenstufe propagieren, damit untergeordnete Bausteine direkt unter ihrer Stütze stehen
-  for (let g = 5; g <= 13; g++) {
-    const gradeItems = allSkillItems.filter(it => it.tierGrade === g && !it.isMilestone);
-    gradeItems.forEach(it => {
-      if (supportWeight.has(it.id)) return;
-      const pIdx = Math.max(0, PILLAR_ORDER.indexOf(it.rootDomainId));
-      const reqWeights = (it.requires || [])
-        .map(rid => supportWeight.get(rid))
-        .filter(w => typeof w === 'number');
-      if (reqWeights.length > 0) {
-        const avg = reqWeights.reduce((a, b) => a + b, 0) / reqWeights.length;
-        supportWeight.set(it.id, avg);
-      } else {
-        supportWeight.set(it.id, pIdx * 1000 + 500);
-      }
-    });
-  }
-
-  allSkillItems.forEach(it => {
-    it.supportWeight = supportWeight.get(it.id) ?? 0;
   });
 
   return { items: allSkillItems, edges: validEdges, maxSelectedGrade, futureMaxGrade };
@@ -1840,11 +1828,401 @@ function collectDescendantChain(startId, itemMap) {
   return visited;
 }
 
-function renderSkilltreeView() {
-  const container = document.getElementById('skilltreeContainer');
-  if (!container) return;
+/* =========================================================================
+   2D-BAUMLAYOUT VON UNTEN NACH OBEN (WURZELN UNTEN -> KRONE OBEN)
+   ========================================================================= */
+function computeBottomUpTreeLayout(filteredItems, filteredEdges, visiblePillars, maxSelectedGrade) {
+  const CARD_W = 248;
+  const CARD_H = 104;
+  const H_GAP = 32;
+  const ROW_STEP_Y = 142;      // Vertikaler Abstand zwischen gestapelten Reihen innerhalb eines Niveaus
+  const BOUNDARY_GAP_Y = 148;  // Platz für die Levelgrenzen-Linie & Meilenstein-Karten oberhalb eines Niveaus
+  const PILLAR_GAP_X = 110;
 
-  const { items, edges, maxSelectedGrade, futureMaxGrade } = buildPrerequisiteGraph(appData.nodes);
+  const itemMap = new Map(filteredItems.map(i => [i.id, i]));
+  const gradesPresent = Array.from(new Set(filteredItems.map(i => i.tierGrade))).sort((a, b) => a - b);
+
+  // 1. Jeder Knoten erhält einen horizontalen Stütz-Schwerpunkt (supportX) auf Basis seiner Wurzeln/Voraussetzungen
+  const rawWeight = new Map();
+  PILLAR_ORDER.forEach((pid, pIdx) => {
+    const pillarL2 = filteredItems
+      .filter(it => it.rootDomainId === pid && it.level === 2 && !it.isMilestone)
+      .sort((a, b) => (a.minGrade || 5) - (b.minGrade || 5) || a.title.localeCompare(b.title));
+    pillarL2.forEach((n, idx) => {
+      rawWeight.set(n.id, pIdx * 10000 + (idx + 1) * 100);
+    });
+  });
+
+  gradesPresent.forEach(g => {
+    filteredItems.filter(it => it.tierGrade === g && !it.isMilestone).forEach(it => {
+      if (rawWeight.has(it.id)) return;
+      const pIdx = Math.max(0, PILLAR_ORDER.indexOf(it.rootDomainId));
+      const reqWeights = (it.requires || [])
+        .map(rid => rawWeight.get(rid))
+        .filter(w => typeof w === 'number');
+      if (reqWeights.length > 0) {
+        rawWeight.set(it.id, reqWeights.reduce((a, b) => a + b, 0) / reqWeights.length);
+      } else {
+        rawWeight.set(it.id, pIdx * 10000 + 5000);
+      }
+    });
+  });
+
+  // 2. Pro Säule und Niveau: Bestimme benötigte Spaltenbreite, damit nichts überlappt
+  // Maximal 4 Karten nebeneinander pro Säule und Reihe -> bei mehr Karten wird in saubere Stütz-Reihen nach oben gestaffelt
+  const MAX_COLS_PER_PILLAR = 4;
+  const pillarColCounts = new Map();
+  visiblePillars.forEach(pid => {
+    let maxCols = 2;
+    gradesPresent.forEach(g => {
+      const cnt = filteredItems.filter(it => it.rootDomainId === pid && it.tierGrade === g && !it.isMilestone).length;
+      const cols = Math.min(MAX_COLS_PER_PILLAR, Math.max(1, cnt));
+      if (cols > maxCols) maxCols = cols;
+    });
+    pillarColCounts.set(pid, maxCols);
+  });
+
+  // X-Bereiche für jede sichtbare Fachsäule berechnen (zentriert um x = 0)
+  let totalWidth = 0;
+  const pillarXSpan = new Map();
+  visiblePillars.forEach((pid, idx) => {
+    const cols = pillarColCounts.get(pid);
+    const w = cols * CARD_W + (cols - 1) * H_GAP;
+    pillarXSpan.set(pid, { start: totalWidth, width: w, cols });
+    totalWidth += w + (idx < visiblePillars.length - 1 ? PILLAR_GAP_X : 0);
+  });
+
+  const offsetX = -totalWidth / 2;
+  visiblePillars.forEach(pid => {
+    const span = pillarXSpan.get(pid);
+    span.left = span.start + offsetX;
+    span.center = span.left + span.width / 2;
+  });
+
+  // 3. Von UNTEN (y = 0) nach OBEN (negative Y-Werte) jedes Niveau platzieren!
+  const positions = new Map();
+  const tierBands = []; // Speichert { grade, bottomY, topY, boundaryY, isFutureTier }
+  let currentY = 0; // Startet bei y = 0 (Boden / Wurzeln Klasse 5)
+
+  gradesPresent.forEach(g => {
+    const isFutureTier = skilltreeLevelFilter !== 'all' && g > maxSelectedGrade;
+    const tierBottomY = currentY;
+    let maxRowsInThisGrade = 1;
+
+    visiblePillars.forEach(pid => {
+      const span = pillarXSpan.get(pid);
+      const nodesInCell = filteredItems
+        .filter(it => it.rootDomainId === pid && it.tierGrade === g && !it.isMilestone)
+        .sort((a, b) => {
+          // Zuerst Level-1/2 Anker unten, dann untergeordnete Bausteine direkt darüber, sortiert nach Stütz-Gewicht
+          if (a.level !== b.level) return a.level - b.level;
+          const wa = rawWeight.get(a.id) ?? 0;
+          const wb = rawWeight.get(b.id) ?? 0;
+          if (Math.abs(wa - wb) > 0.1) return wa - wb;
+          return a.title.localeCompare(b.title);
+        });
+
+      if (nodesInCell.length === 0) return;
+
+      const cols = Math.min(span.cols, nodesInCell.length);
+      const rows = Math.ceil(nodesInCell.length / cols);
+      if (rows > maxRowsInThisGrade) maxRowsInThisGrade = rows;
+
+      // Platziere jede Reihe von unten nach oben; zentriere die Karten in der Säule bzw. über ihrer Stütze
+      for (let r = 0; r < rows; r++) {
+        const rowSlice = nodesInCell.slice(r * cols, (r + 1) * cols);
+        // Sortiere innerhalb der Reihe exakt nach gewünschter X-Position der tragenden Stütze
+        rowSlice.sort((a, b) => {
+          const xa = getPreferredSupportX(a, positions, span.center);
+          const xb = getPreferredSupportX(b, positions, span.center);
+          return xa - xb;
+        });
+
+        const rowW = rowSlice.length * CARD_W + (rowSlice.length - 1) * H_GAP;
+        // Zentriere die Reihe um den Schwerpunkt der Stützen (geklemmt in die Säulengrenzen)
+        const avgSupportX = rowSlice.reduce((acc, item) => acc + getPreferredSupportX(item, positions, span.center), 0) / rowSlice.length;
+        const minLeft = span.left;
+        const maxLeft = span.left + span.width - rowW;
+        const idealLeft = avgSupportX - rowW / 2;
+        const rowLeft = Math.max(minLeft, Math.min(maxLeft, idealLeft));
+
+        const cardCenterY = tierBottomY - (CARD_H / 2) - r * ROW_STEP_Y;
+
+        rowSlice.forEach((item, cIdx) => {
+          const cardCenterX = rowLeft + (CARD_W / 2) + cIdx * (CARD_W + H_GAP);
+          positions.set(item.id, {
+            x: cardCenterX,
+            y: cardCenterY,
+            width: CARD_W,
+            height: CARD_H
+          });
+        });
+      }
+    });
+
+    const tierTopY = tierBottomY - maxRowsInThisGrade * ROW_STEP_Y - 26;
+    let boundaryY = null;
+
+    // Levelgrenze & Meilenstein-Karten oberhalb des Niveaus platzieren
+    const milestonesInGrade = filteredItems.filter(it => it.tierGrade === g && it.isMilestone);
+    if (!isFutureTier) {
+      boundaryY = tierTopY - 46;
+      if (milestonesInGrade.length > 0) {
+        const msW = 290;
+        const msH = 92;
+        const msGap = 36;
+        const totalMsW = milestonesInGrade.length * msW + (milestonesInGrade.length - 1) * msGap;
+        milestonesInGrade.forEach((ms, idx) => {
+          // Wenn der Meilenstein zu einer bestimmten Säule gehört und diese sichtbar ist, orientiere ihn an deren X-Position
+          const pillarSpan = pillarXSpan.get(ms.rootDomainId);
+          const defaultX = -totalMsW / 2 + msW / 2 + idx * (msW + msGap);
+          const cx = (milestonesInGrade.length === 1 && pillarSpan)
+            ? pillarSpan.center
+            : defaultX;
+          positions.set(ms.id, {
+            x: cx,
+            y: boundaryY - 56,
+            width: msW,
+            height: msH
+          });
+        });
+        currentY = boundaryY - BOUNDARY_GAP_Y;
+      } else {
+        currentY = boundaryY - 64;
+      }
+    } else {
+      currentY = tierTopY - 54;
+    }
+
+    tierBands.push({
+      grade: g,
+      bottomY: tierBottomY + 24,
+      topY: tierTopY,
+      boundaryY,
+      isFutureTier,
+      isTargetBoundary: skilltreeLevelFilter !== 'all' && g === maxSelectedGrade
+    });
+  });
+
+  // 4. Gesamt-Bounding-Box ermitteln
+  let minX = -totalWidth / 2 - 220;
+  let maxX = totalWidth / 2 + 120;
+  let minY = currentY - 140;
+  let maxY = 180;
+
+  positions.forEach(pos => {
+    minX = Math.min(minX, pos.x - pos.width / 2 - 220);
+    maxX = Math.max(maxX, pos.x + pos.width / 2 + 120);
+    minY = Math.min(minY, pos.y - pos.height / 2 - 140);
+    maxY = Math.max(maxY, pos.y + pos.height / 2 + 160);
+  });
+
+  return {
+    positions,
+    tierBands,
+    pillarXSpan,
+    bounds: { minX, maxX, minY, maxY }
+  };
+}
+
+function getPreferredSupportX(item, positions, fallbackX) {
+  const reqPositions = (item.requires || [])
+    .map(rid => positions.get(rid))
+    .filter(Boolean);
+  if (reqPositions.length === 0) return fallbackX;
+  return reqPositions.reduce((sum, p) => sum + p.x, 0) / reqPositions.length;
+}
+
+/* =========================================================================
+   PAN & ZOOM STEUERUNG FÜR DEN SKILLTREE-CANVAS
+   ========================================================================= */
+function syncStInfiniteGrid() {
+  const stVp = document.getElementById('stViewport');
+  if (!stVp) return;
+  const major = Math.max(28, 140 * stScale);
+  const minor = major / 5;
+  const cx = stVp.clientWidth / 2 + stPanX;
+  const cy = stVp.clientHeight / 2 + stPanY;
+  stVp.style.backgroundSize = `${major}px ${major}px, ${minor}px ${minor}px`;
+  stVp.style.backgroundPosition = `${cx}px ${cy}px, ${cx}px ${cy}px`;
+}
+
+function updateStTransform() {
+  const stWorld = document.getElementById('stWorld');
+  if (!stWorld) return;
+  stWorld.style.transform = `translate(${stPanX}px, ${stPanY}px) scale(${stScale})`;
+  syncStInfiniteGrid();
+}
+
+function focusSkilltreeAt(worldX, worldY, targetScale, screenOffsetY = 20) {
+  stScale = Math.min(2.2, Math.max(0.14, targetScale));
+  stPanX = -worldX * stScale;
+  stPanY = -worldY * stScale + screenOffsetY;
+  updateStTransform();
+}
+
+function focusSkilltreeOverview() {
+  const stVp = document.getElementById('stViewport');
+  if (!stVp) return;
+  const { minX, maxX, minY, maxY } = stWorldBounds;
+  const worldW = Math.max(800, maxX - minX);
+  const worldH = Math.max(800, maxY - minY);
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+
+  const availW = Math.max(320, stVp.clientWidth - 96);
+  const availH = Math.max(320, stVp.clientHeight - 170);
+  const fitScale = Math.min(0.68, Math.max(0.16, Math.min(availW / worldW, availH / worldH)));
+
+  focusSkilltreeAt(centerX, centerY, fitScale, 36);
+}
+
+function focusSkilltreeNode(nodeId, targetScale = 0.85) {
+  const pos = stLayoutPositions.get(nodeId);
+  if (!pos) return;
+  focusSkilltreeAt(pos.x, pos.y, Math.max(stScale, targetScale), 24);
+}
+
+function focusSkilltreeGrade(grade) {
+  let sumY = 0, count = 0;
+  stLayoutPositions.forEach((pos, id) => {
+    const node = appData.nodes.find(n => n.id === id);
+    if ((node && (node.minGrade || 5) === grade) || id.includes(`-k${grade}-`)) {
+      sumY += pos.y;
+      count++;
+    }
+  });
+  if (count > 0) {
+    focusSkilltreeAt(0, sumY / count, 0.62, 24);
+  }
+}
+
+function stZoomAroundScreenPoint(factor, screenX, screenY) {
+  const stVp = document.getElementById('stViewport');
+  if (!stVp) return;
+  const nextScale = Math.min(2.4, Math.max(0.14, stScale * factor));
+  if (nextScale === stScale) return;
+
+  const halfW = stVp.clientWidth / 2;
+  const halfH = stVp.clientHeight / 2;
+  const offsetX = screenX - halfW;
+  const offsetY = screenY - halfH;
+
+  const worldX = (offsetX - stPanX) / stScale;
+  const worldY = (offsetY - stPanY) / stScale;
+
+  stScale = nextScale;
+  stPanX = offsetX - worldX * stScale;
+  stPanY = offsetY - worldY * stScale;
+  updateStTransform();
+}
+
+function bindSkilltreeCanvasEvents() {
+  if (stCanvasEventsBound) return;
+  const stVp = document.getElementById('stViewport');
+  const stWorld = document.getElementById('stWorld');
+  if (!stVp || !stWorld) return;
+  stCanvasEventsBound = true;
+
+  stVp.addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    stZoomAroundScreenPoint(factor, e.clientX, e.clientY);
+  }, { passive: false });
+
+  let isStPanning = false, stStartX = 0, stStartY = 0;
+  stVp.addEventListener('mousedown', e => {
+    if (e.target.closest('.st-node-card')) return;
+    isStPanning = true;
+    stWorld.classList.add('dragging');
+    stStartX = e.clientX - stPanX;
+    stStartY = e.clientY - stPanY;
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isStPanning) return;
+    stPanX = e.clientX - stStartX;
+    stPanY = e.clientY - stStartY;
+    updateStTransform();
+  });
+  window.addEventListener('mouseup', () => {
+    if (isStPanning) {
+      isStPanning = false;
+      stWorld.classList.remove('dragging');
+    }
+  });
+
+  let stTouchMode = null;
+  let stLastTouchX = 0, stLastTouchY = 0;
+  let stLastPinchDist = 0;
+
+  stVp.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      stTouchMode = 'pinch';
+      stWorld.classList.add('dragging');
+      stLastPinchDist = getTouchDistance(e.touches[0], e.touches[1]);
+      const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+      stLastTouchX = mid.x;
+      stLastTouchY = mid.y;
+    } else if (e.touches.length === 1 && !e.target.closest('.st-node-card')) {
+      stTouchMode = 'pan';
+      stWorld.classList.add('dragging');
+      stLastTouchX = e.touches[0].clientX;
+      stLastTouchY = e.touches[0].clientY;
+    }
+  }, { passive: false });
+
+  stVp.addEventListener('touchmove', e => {
+    if (stTouchMode === 'pinch' && e.touches.length === 2) {
+      e.preventDefault();
+      const dist = getTouchDistance(e.touches[0], e.touches[1]);
+      const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+      if (stLastPinchDist > 0) {
+        const factor = dist / stLastPinchDist;
+        stPanX += (mid.x - stLastTouchX);
+        stPanY += (mid.y - stLastTouchY);
+        stZoomAroundScreenPoint(factor, mid.x, mid.y);
+      }
+      stLastPinchDist = dist;
+      stLastTouchX = mid.x;
+      stLastTouchY = mid.y;
+    } else if (stTouchMode === 'pan' && e.touches.length === 1) {
+      e.preventDefault();
+      const tx = e.touches[0].clientX;
+      const ty = e.touches[0].clientY;
+      stPanX += (tx - stLastTouchX);
+      stPanY += (ty - stLastTouchY);
+      stLastTouchX = tx;
+      stLastTouchY = ty;
+      updateStTransform();
+    }
+  }, { passive: false });
+
+  stVp.addEventListener('touchend', e => {
+    if (e.touches.length === 0) {
+      stTouchMode = null;
+      stWorld.classList.remove('dragging');
+    } else if (e.touches.length === 1) {
+      stTouchMode = 'pan';
+      stLastTouchX = e.touches[0].clientX;
+      stLastTouchY = e.touches[0].clientY;
+    }
+  });
+}
+
+/* =========================================================================
+   RENDERING DES SKILLTREE-CANVAS
+   ========================================================================= */
+function renderSkilltreeView(resetCamera = false) {
+  const nodesLayerEl = document.getElementById('stNodesLayer');
+  const edgesSvgEl = document.getElementById('stEdges');
+  const hudEl = document.getElementById('stFloatingHud');
+  const inspEl = document.getElementById('stFloatingInspector');
+  if (!nodesLayerEl || !edgesSvgEl || !hudEl || !inspEl) return;
+
+  bindSkilltreeCanvasEvents();
+
+  const { items, edges, maxSelectedGrade } = buildPrerequisiteGraph(appData.nodes);
   const itemMap = new Map(items.map(i => [i.id, i]));
 
   const filteredItems = items.filter(it => {
@@ -1859,15 +2237,19 @@ function renderSkilltreeView() {
     ? PILLAR_ORDER
     : PILLAR_ORDER.filter(p => p === skilltreeDomainFilter);
 
-  // Aktiven Baustein bestimmen (Standard: ein zentraler Levelgrenzen-Meilenstein auf dem gewählten Niveau)
-  const defaultMilestone = filteredItems.find(i => i.isMilestone && i.minGrade === maxSelectedGrade)
-    || filteredItems.filter(i => i.isMilestone).pop()
+  const layout = computeBottomUpTreeLayout(filteredItems, filteredEdges, visiblePillars, maxSelectedGrade);
+  stLayoutPositions = layout.positions;
+  stWorldBounds = layout.bounds;
+
+  // Aktiven Knoten wählen (Standard: Wurzel-Start oder gewählte Levelgrenze)
+  const defaultNode = filteredItems.find(i => i.isMilestone && i.minGrade === (skilltreeLevelFilter === 'all' ? 7 : skilltreeLevelFilter))
+    || filteredItems.find(i => i.isMilestone)
     || filteredItems[0]
     || null;
 
   const activeSkill = selectedSkillId && itemMap.has(selectedSkillId) && filteredIds.has(selectedSkillId)
     ? itemMap.get(selectedSkillId)
-    : defaultMilestone;
+    : defaultNode;
 
   if (activeSkill) selectedSkillId = activeSkill.id;
 
@@ -1883,22 +2265,61 @@ function renderSkilltreeView() {
     downstreamIds.forEach(id => relatedIds.add(id));
   }
 
-  // Vertikale Niveaustufen von oben (Kl. 5) nach unten (futureMaxGrade)
-  const gradeLevels = [];
-  for (let g = 5; g <= futureMaxGrade; g++) {
-    const levelNodes = filteredItems.filter(it => it.tierGrade === g && !it.isMilestone);
-    const levelMilestones = filteredItems.filter(it => it.tierGrade === g && it.isMilestone);
-    if (levelNodes.length > 0 || levelMilestones.length > 0) {
-      gradeLevels.push({
-        grade: g,
-        isFutureTier: skilltreeLevelFilter !== 'all' && g > maxSelectedGrade,
-        nodes: levelNodes,
-        milestones: levelMilestones
-      });
-    }
-  }
+  // 1. Canvas-Layer aufbauen (Hintergrund-Niveaubänder, Levelgrenzen, Säulen-Köpfe und Skill-Karten)
+  let worldHtml = '';
 
-  const renderCard = (node) => {
+  // Säulen-Beschriftung am Boden (Wurzeln) und an der Krone (oben)
+  visiblePillars.forEach(pid => {
+    const span = layout.pillarXSpan.get(pid);
+    const pNode = appData.nodes.find(n => n.id === pid);
+    const col = pNode ? pNode.color : '#2B6CB0';
+    worldHtml += `
+      <div class="st-pillar-track" style="left:${span.left - 14}px; top:${layout.bounds.minY + 60}px; width:${span.width + 28}px; height:${layout.bounds.maxY - layout.bounds.minY - 120}px; --pillar-color:${col};">
+        <div class="st-pillar-banner is-top">
+          <span class="st-pillar-dot" style="background:${col}"></span>
+          <span>${PILLAR_LABELS[pid] || pid}</span>
+        </div>
+        <div class="st-pillar-banner is-bottom">
+          <span class="st-pillar-dot" style="background:${col}"></span>
+          <span>Wurzeln · ${PILLAR_LABELS[pid] || pid}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  // Horizontale Niveauschichten & Levelgrenzen (von unten nach oben!)
+  const bandLeft = layout.bounds.minX + 40;
+  const bandWidth = layout.bounds.maxX - layout.bounds.minX - 60;
+
+  layout.tierBands.forEach(band => {
+    const bandHeight = Math.max(120, band.bottomY - band.topY);
+    worldHtml += `
+      <div class="st-canvas-tier-band ${band.isFutureTier ? 'is-future' : ''}"
+           style="left:${bandLeft}px; top:${band.topY}px; width:${bandWidth}px; height:${bandHeight}px;">
+        <div class="st-tier-side-badge">
+          <span class="st-tier-short">${getSkilltreeShortGrade(band.grade)}</span>
+          <span class="st-tier-full">${band.isFutureTier ? 'Zukünftige Grundlagen' : 'Niveau'} · ${getSkilltreeGradeLabel(band.grade)}</span>
+        </div>
+      </div>
+    `;
+
+    if (band.boundaryY !== null) {
+      worldHtml += `
+        <div class="st-canvas-boundary-line ${band.isTargetBoundary ? 'is-target' : ''}"
+             style="left:${bandLeft}px; top:${band.boundaryY}px; width:${bandWidth}px;">
+          <span class="st-boundary-tag">
+            ${band.isTargetBoundary ? '★ Ziel-Levelgrenze' : 'Levelgrenze'} ${getSkilltreeGradeLabel(band.grade)} ↑
+          </span>
+        </div>
+      `;
+    }
+  });
+
+  // Skill-Karten auf ihren berechneten (x, y) Baum-Koordinaten
+  filteredItems.forEach(node => {
+    const pos = layout.positions.get(node.id);
+    if (!pos) return;
+
     const isSelected = activeSkill && activeSkill.id === node.id;
     const isDirectReq = directReqIds.has(node.id);
     const isDirectUnl = directUnlIds.has(node.id);
@@ -1919,299 +2340,166 @@ function renderSkilltreeView() {
       dimClass
     ].filter(Boolean).join(' ');
 
-    const reqNodes = (node.requires || []).map(id => itemMap.get(id)).filter(Boolean);
-    const unlNodes = (node.unlocks || []).map(id => itemMap.get(id)).filter(Boolean);
+    const reqCount = (node.requires || []).length;
+    const unlCount = (node.unlocks || []).length;
 
-    const supportHint = reqNodes.length > 0
-      ? `<div class="st-support-line" title="Tragende Grundlage(n) darüber">▲ Stütze: ${reqNodes.slice(0, 2).map(r => r.title).join(', ')}${reqNodes.length > 2 ? ` +${reqNodes.length - 2}` : ''}</div>`
-      : `<div class="st-support-line is-root-base">◆ Primärfundament (Einstieg)</div>`;
+    const left = pos.x - pos.width / 2;
+    const top = pos.y - pos.height / 2;
 
-    const subordinateHint = unlNodes.length > 0
-      ? `<div class="st-subordinate-line" title="Darunter angeordnete zukünftige Grundlagen">▼ Trägt (${unlNodes.length}): ${unlNodes.slice(0, 2).map(u => u.title).join(', ')}${unlNodes.length > 2 ? ` +${unlNodes.length - 2}` : ''}</div>`
-      : '';
-
-    return `
+    worldHtml += `
       <div class="st-node-card ${roleClasses}"
            id="st-node-${node.id}"
-           style="--st-color:${node.color || '#2B6CB0'}"
-           onclick="selectedSkillId='${node.id}'; renderSkilltreeView();">
+           style="left:${left}px; top:${top}px; width:${pos.width}px; min-height:${pos.height}px; --st-color:${node.color || '#2B6CB0'}"
+           onclick="event.stopPropagation(); selectedSkillId='${node.id}'; stInspectorOpen=true; renderSkilltreeView(false);">
         <div class="st-node-top">
-          <span class="st-node-domain">${node.level === 2 ? 'Hauptpfeiler · ' : ''}${node.domain || ''}</span>
+          <span class="st-node-domain">${node.level === 2 ? 'Stamm · ' : ''}${node.domain || ''}</span>
           <span class="st-node-grade">${getSkilltreeShortGrade(node.minGrade)}</span>
         </div>
         <div class="st-node-title">${node.title}</div>
-        ${supportHint}
-        ${subordinateHint}
+        <div class="st-node-meta-row">
+          <span class="st-meta-down" title="Tragende Wurzeln darunter">▼ ${reqCount} Stütze${reqCount === 1 ? '' : 'n'}</span>
+          <span class="st-meta-up" title="Darauf aufbauende Grundlagen darüber">▲ ${unlCount} Aufbau</span>
+        </div>
       </div>
     `;
-  };
+  });
 
-  // Kopfzeile der Fach-Säulen (Räumliche Stützpfeiler nebeneinander)
-  const pillarHeaderHtml = `
-    <div class="st-pillars-header" style="grid-template-columns: 150px repeat(${visiblePillars.length}, minmax(240px, 1fr));">
-      <div class="st-pillar-corner">
-        <span class="st-corner-top">Niveau-Achse</span>
-        <span class="st-corner-sub">Oben → Unten</span>
-      </div>
-      ${visiblePillars.map(pid => {
-        const pNode = appData.nodes.find(n => n.id === pid);
-        const col = pNode ? pNode.color : '#2B6CB0';
-        return `
-          <div class="st-pillar-head-cell" style="--pillar-color:${col}">
-            <span class="st-pillar-dot" style="background:${col}"></span>
-            <span>${PILLAR_LABELS[pid] || pid}</span>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+  nodesLayerEl.innerHTML = worldHtml;
 
-  // Vertikale Niveau-Schichten + horizontale Levelgrenzen
-  const tiersHtml = gradeLevels.map(gl => {
-    const isTargetBoundary = skilltreeLevelFilter !== 'all' && gl.grade === maxSelectedGrade;
+  // 2. SVG-Wachstumspfade von UNTEN (Oberkante der Stütze) nach OBEN (Unterkante des Folge-Bausteins) zeichnen!
+  let svgHtml = '';
+  filteredEdges.forEach(e => {
+    const pFrom = layout.positions.get(e.from);
+    const pTo = layout.positions.get(e.to);
+    if (!pFrom || !pTo) return;
 
-    const pillarCellsHtml = visiblePillars.map(pid => {
-      const cellNodes = gl.nodes
-        .filter(n => n.rootDomainId === pid)
-        .sort((a, b) => (a.supportWeight - b.supportWeight) || (a.level - b.level) || a.title.localeCompare(b.title));
+    // Start: Oberkante der tragenden Stütze (unten) -> Ziel: Unterkante des darauf aufbauenden Skills (oben)
+    const x1 = pFrom.x + 8000;
+    const y1 = (pFrom.y - pFrom.height / 2) + 8000;
+    const x2 = pTo.x + 8000;
+    const y2 = (pTo.y + pTo.height / 2) + 8000;
 
-      // Gruppiere untergeordnete Bausteine unter ihrem direkt übergeordneten Thema (Parent-Cluster),
-      // damit die räumliche Unterordnung auch optisch als Stütz-Stapel sichtbar wird
-      const byParent = new Map();
-      cellNodes.forEach(n => {
-        const key = n.level === 2 ? n.id : (n.parentId || 'misc');
-        if (!byParent.has(key)) byParent.set(key, []);
-        byParent.get(key).push(n);
-      });
+    const dy = Math.max(36, Math.abs(y1 - y2) * 0.45);
+    const d = `M ${x1} ${y1} C ${x1} ${y1 - dy}, ${x2} ${y2 + dy}, ${x2} ${y2}`;
 
-      const groupsHtml = Array.from(byParent.entries()).map(([groupKey, groupNodes]) => {
-        const parentObj = itemMap.get(groupKey);
-        const showGroupHeader = parentObj && groupNodes[0].id !== parentObj.id;
-        return `
-          <div class="st-subordinate-cluster">
-            ${showGroupHeader ? `<div class="st-cluster-anchor-tag" style="--st-color:${parentObj.color || '#2B6CB0'}">↳ unter <strong>${parentObj.title}</strong> (${getSkilltreeShortGrade(parentObj.minGrade)})</div>` : ''}
-            <div class="st-cluster-cards">
-              ${groupNodes.map(renderCard).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
+    const isDirectUp = activeSkill && e.to === activeSkill.id;
+    const isDirectDown = activeSkill && e.from === activeSkill.id;
+    const isChainUp = activeSkill && upstreamIds.has(e.from) && (upstreamIds.has(e.to) || e.to === activeSkill.id);
+    const isChainDown = activeSkill && (downstreamIds.has(e.from) || e.from === activeSkill.id) && downstreamIds.has(e.to);
+    const isHighlighted = isDirectUp || isDirectDown || isChainUp || isChainDown;
+    const isDimmed = activeSkill && !isHighlighted;
 
-      return `
-        <div class="st-pillar-cell">
-          ${groupsHtml || `<div class="st-cell-spacer">—</div>`}
-        </div>
-      `;
-    }).join('');
+    const cls = [
+      'st-connector',
+      e.kind === 'milestone' ? 'is-milestone-edge' : '',
+      e.kind === 'future-support' ? 'is-future-edge' : '',
+      isDirectUp || isChainUp ? 'is-support-highlight' : '',
+      isDirectDown || isChainDown ? 'is-growth-highlight' : '',
+      isDimmed ? 'dimmed' : ''
+    ].filter(Boolean).join(' ');
 
-    const boundaryHtml = !gl.isFutureTier ? `
-      <div class="st-level-boundary ${isTargetBoundary ? 'is-target-boundary' : ''}">
-        <div class="st-boundary-line-row">
-          <span class="st-boundary-pill">
-            ${isTargetBoundary ? '★ Ziel-Levelgrenze' : 'Levelgrenze'} ${getSkilltreeGradeLabel(gl.grade)}
-          </span>
-          <span class="st-boundary-desc">
-            ${gl.grade < 13
-              ? `Übergangsschwelle: Diese Grundlagen tragen die untergeordneten Inhalte ab ${getSkilltreeGradeLabel(gl.grade + 1)}`
-              : 'Abitur-Abschlussniveau (Q2)'}
-          </span>
-        </div>
-        ${gl.milestones.length > 0 ? `
-          <div class="st-boundary-milestones">
-            ${gl.milestones.map(renderCard).join('')}
-          </div>
-        ` : ''}
-      </div>
-    ` : '';
+    svgHtml += `<path d="${d}" class="${cls}" />`;
+  });
+  edgesSvgEl.innerHTML = svgHtml;
 
-    return `
-      <section class="st-niveau-tier ${gl.isFutureTier ? 'is-future-tier' : ''}" data-grade="${gl.grade}">
-        <div class="st-tier-grid" style="grid-template-columns: 150px repeat(${visiblePillars.length}, minmax(240px, 1fr));">
-          <div class="st-tier-rail">
-            <div class="st-tier-badge">${getSkilltreeShortGrade(gl.grade)}</div>
-            <div class="st-tier-name">${gl.isFutureTier ? 'Zukünftige Grundlagen' : 'Niveau'}<br><strong>${getSkilltreeGradeLabel(gl.grade)}</strong></div>
-            <div class="st-tier-count">${gl.nodes.length} Bausteine</div>
-            ${gl.isFutureTier ? `<span class="st-future-chip">Folgestufe (untergeordnet)</span>` : ''}
-          </div>
-          ${pillarCellsHtml}
-        </div>
-        ${boundaryHtml}
-      </section>
-    `;
-  }).join('');
-
+  // 3. Schwebende Filter- & Navigationsleiste (kompakt, damit der Canvas frei zoom- und verschiebbar bleibt)
   const gradeOptions = [
-    `<option value="all" ${skilltreeLevelFilter === 'all' ? 'selected' : ''}>Alle Niveaus (Kl. 5 – Q2)</option>`,
+    `<option value="all" ${skilltreeLevelFilter === 'all' ? 'selected' : ''}>Gesamter Baum (Kl. 5 → Q2)</option>`,
     ...[5, 6, 7, 8, 9, 10, 11, 12, 13].map(g =>
       `<option value="${g}" ${skilltreeLevelFilter === g ? 'selected' : ''}>Bis Levelgrenze ${getSkilltreeGradeLabel(g)}</option>`
     )
   ].join('');
 
   const domains = appData.nodes.filter(n => n.level === 1);
-  const domainTabsHtml = [
-    `<button type="button" class="st-domain-pill ${skilltreeDomainFilter === 'all' ? 'active' : ''}" onclick="skilltreeDomainFilter='all'; renderSkilltreeView();">Alle Säulen</button>`,
+  const domainPills = [
+    `<button type="button" class="st-pill-btn ${skilltreeDomainFilter === 'all' ? 'active' : ''}" onclick="skilltreeDomainFilter='all'; renderSkilltreeView(true);">Alle Säulen</button>`,
     ...domains.map(d => `
-      <button type="button" class="st-domain-pill ${skilltreeDomainFilter === d.id ? 'active' : ''}"
-              style="--st-accent:${d.color}"
-              onclick="skilltreeDomainFilter='${d.id}'; renderSkilltreeView();">
+      <button type="button" class="st-pill-btn ${skilltreeDomainFilter === d.id ? 'active' : ''}"
+              onclick="skilltreeDomainFilter='${d.id}'; renderSkilltreeView(true);">
         <span class="st-dot" style="background:${d.color}"></span>${d.title}
       </button>
     `)
   ].join('');
 
-  const inspectorHtml = activeSkill ? (() => {
-    const reqItems = (activeSkill.requires || []).map(id => itemMap.get(id)).filter(Boolean);
-    const unlItems = (activeSkill.unlocks || []).map(id => itemMap.get(id)).filter(Boolean);
-    const descText = activeSkill.text && activeSkill.text.trim()
-      ? formatWikiText(activeSkill.text, null)
-      : `<p style="color:var(--text-secondary);">Für diesen Baustein ist im Wissensraum noch kein ausführlicher Text hinterlegt.</p>`;
-
-    return `
-      <aside class="st-inspector" style="--st-color:${activeSkill.color || '#2B6CB0'}">
-        <div class="st-insp-head">
-          <span class="st-insp-tag">${activeSkill.isMilestone ? 'Levelgrenzen-Meilenstein' : (activeSkill.isFuture ? 'Zukünftige Grundlage' : 'Lernbaustein')}</span>
-          <span class="grade-tag">${formatGradeBadge(activeSkill.minGrade)}</span>
-        </div>
-        <h3>${activeSkill.title}</h3>
-        <div class="st-insp-desc">${descText}</div>
-
-        <div class="st-insp-block">
-          <div class="st-insp-label">▲ Tragende Stützen darüber (${reqItems.length})</div>
-          <div class="st-chip-list">
-            ${reqItems.length > 0
-              ? reqItems.map(r => `<button type="button" class="st-link-chip is-up" onclick="selectedSkillId='${r.id}'; renderSkilltreeView();">▲ ${r.title} (${getSkilltreeShortGrade(r.minGrade)})</button>`).join('')
-              : `<span class="st-muted">Primäres Fundament am Beginn des Skilltrees</span>`}
-          </div>
-        </div>
-
-        <div class="st-insp-block">
-          <div class="st-insp-label">▼ Untergeordnete zukünftige Grundlagen (${unlItems.length})</div>
-          <div class="st-chip-list">
-            ${unlItems.length > 0
-              ? unlItems.map(u => `<button type="button" class="st-link-chip is-down" onclick="selectedSkillId='${u.id}'; renderSkilltreeView();">▼ ${u.title} (${getSkilltreeShortGrade(u.minGrade)})</button>`).join('')
-              : `<span class="st-muted">Oberste Ausbaustufe in der aktuellen Ansicht</span>`}
-          </div>
-        </div>
-
-        ${!activeSkill.isMilestone
-          ? `<button type="button" class="btn-primary st-open-wiki-btn" onclick="switchAppView('wissensraum'); jumpToNode('${activeSkill.id}');">Im Wissensraum öffnen ↗</button>`
-          : ''}
-      </aside>
-    `;
-  })() : '';
-
-  const baseCount = filteredItems.filter(i => !i.isMilestone && !i.isFuture).length;
-  const futureCount = filteredItems.filter(i => i.isFuture).length;
-
-  container.innerHTML = `
-    <div class="st-header-bar">
-      <div class="st-intro">
-        <span class="st-eyebrow">Vertikaler Aufbau · Niveaustufen &amp; Räumliche Stütze</span>
-        <h1>Lernfundamente von oben nach unten: Niveaus &amp; Levelgrenzen</h1>
-        <p>Jedes Niveau bildet eine horizontale Stufe mit klarer <strong>Levelgrenze</strong>. Darunter stehen die darauf aufbauenden zukünftigen Grundlagen als <strong>gezielt untergeordnete Struktur</strong> unter ihren jeweiligen Stützpfeilern.</p>
-      </div>
-      <div class="st-controls-box">
-        <label class="st-level-picker">
-          <span>Levelgrenze</span>
-          <select onchange="skilltreeLevelFilter = this.value === 'all' ? 'all' : parseInt(this.value, 10); selectedSkillId = null; renderSkilltreeView();">
-            ${gradeOptions}
-          </select>
-        </label>
-        <div class="st-stats-row">
-          <span><strong>${baseCount}</strong> Grundlagen</span>
-          ${futureCount > 0 ? `<span>·</span><span><strong>${futureCount}</strong> untergeordnete Folge-Skills</span>` : ''}
-        </div>
+  hudEl.innerHTML = `
+    <div class="st-hud-row">
+      <div class="st-hud-pills">${domainPills}</div>
+      <div class="st-hud-controls">
+        <select class="st-hud-select" title="Ziel-Levelgrenze wählen" onchange="skilltreeLevelFilter = this.value === 'all' ? 'all' : parseInt(this.value, 10); selectedSkillId = null; renderSkilltreeView(true);">
+          ${gradeOptions}
+        </select>
+        <button type="button" class="st-hud-action-btn" onclick="focusSkilltreeGrade(5)" title="Zu den Wurzeln (Klasse 5) springen">↓ Wurzeln (Kl. 5)</button>
+        <button type="button" class="st-hud-action-btn" onclick="focusSkilltreeOverview()" title="Gesamten Baum einpassen">⌂ Gesamtbaum</button>
       </div>
     </div>
-
-    <div class="st-filter-strip">
-      ${domainTabsHtml}
-      <div class="st-legend-strip">
-        <span class="st-legend-item"><i class="st-leg-swatch is-up"></i> Tragende Stütze (oben)</span>
-        <span class="st-legend-item"><i class="st-leg-swatch is-down"></i> Untergeordnete Folge-Grundlage (unten)</span>
-      </div>
-    </div>
-
-    <div class="st-workspace">
-      <div class="st-board-wrap" id="stBoardWrap" onscroll="redrawStoredSkilltreeConnectors()">
-        <svg class="st-svg-layer" id="stSvgLayer"></svg>
-        <div class="st-vertical-tree" id="stVerticalTree">
-          ${pillarHeaderHtml}
-          ${tiersHtml}
-        </div>
-      </div>
-      ${inspectorHtml}
+    <div class="st-hud-subrow">
+      <span><strong>Wachstum ↑:</strong> Wurzeln unten (Kl. 5) → Levelgrenzen → zukünftige Grundlagen darüber</span>
+      <span class="st-hud-legend">
+        <span><i class="st-leg-dot is-sup"></i> Tragende Stütze (darunter)</span>
+        <span><i class="st-leg-dot is-gro"></i> Zukünftige Grundlage (darüber)</span>
+      </span>
     </div>
   `;
 
-  lastSkilltreeRenderState = {
-    edges: filteredEdges,
-    activeId: activeSkill ? activeSkill.id : null,
-    upstreamIds,
-    downstreamIds
-  };
+  // 4. Schwebender Inspektor für den ausgewählten Skill
+  if (activeSkill && stInspectorOpen) {
+    const reqItems = (activeSkill.requires || []).map(id => itemMap.get(id)).filter(Boolean);
+    const unlItems = (activeSkill.unlocks || []).map(id => itemMap.get(id)).filter(Boolean);
+    const descText = activeSkill.text && activeSkill.text.trim()
+      ? formatWikiText(activeSkill.text, 260)
+      : `<p style="color:var(--text-secondary);">Struktur- und Voraussetzungsknoten im Lernbaum.</p>`;
 
-  renderMath(container);
-  requestAnimationFrame(() => redrawStoredSkilltreeConnectors());
-}
+    inspEl.classList.remove('hidden');
+    inspEl.style.setProperty('--st-color', activeSkill.color || '#2B6CB0');
+    inspEl.innerHTML = `
+      <div class="st-insp-top">
+        <span class="st-insp-tag">${activeSkill.isMilestone ? 'Levelgrenze' : (activeSkill.isFuture ? 'Zukünftige Grundlage' : 'Lernbaustein')} · ${getSkilltreeShortGrade(activeSkill.minGrade)}</span>
+        <div class="st-insp-btns">
+          <button type="button" class="st-icon-btn" onclick="focusSkilltreeNode('${activeSkill.id}', 0.9)" title="Auf diesen Baustein zentrieren">◎</button>
+          <button type="button" class="st-icon-btn" onclick="stInspectorOpen=false; document.getElementById('stFloatingInspector').classList.add('hidden');" title="Inspektor ausblenden">&times;</button>
+        </div>
+      </div>
+      <h3>${activeSkill.title}</h3>
+      <div class="st-insp-desc">${descText}</div>
 
-function redrawStoredSkilltreeConnectors() {
-  const { edges, activeId, upstreamIds, downstreamIds } = lastSkilltreeRenderState;
-  drawSkilltreeConnectors(edges, activeId, upstreamIds, downstreamIds);
-}
+      <div class="st-insp-section">
+        <div class="st-insp-label">▼ Tragende Stützen darunter (${reqItems.length})</div>
+        <div class="st-chip-list">
+          ${reqItems.length > 0
+            ? reqItems.map(r => `<button type="button" class="st-link-chip is-sup" onclick="selectedSkillId='${r.id}'; renderSkilltreeView(false); focusSkilltreeNode('${r.id}', 0.85);">▼ ${r.title} (${getSkilltreeShortGrade(r.minGrade)})</button>`).join('')
+            : `<span class="st-muted">Primäre Wurzel am Boden des Baums</span>`}
+        </div>
+      </div>
 
-function drawSkilltreeConnectors(edges, activeId, upstreamIds, downstreamIds) {
-  const wrap = document.getElementById('stBoardWrap');
-  const svg = document.getElementById('stSvgLayer');
-  const tree = document.getElementById('stVerticalTree');
-  if (!wrap || !svg || !tree) return;
+      <div class="st-insp-section">
+        <div class="st-insp-label">▲ Darauf aufbauende Grundlagen darüber (${unlItems.length})</div>
+        <div class="st-chip-list">
+          ${unlItems.length > 0
+            ? unlItems.map(u => `<button type="button" class="st-link-chip is-gro" onclick="selectedSkillId='${u.id}'; renderSkilltreeView(false); focusSkilltreeNode('${u.id}', 0.85);">▲ ${u.title} (${getSkilltreeShortGrade(u.minGrade)})</button>`).join('')
+            : `<span class="st-muted">Oberste Ausbaustufe in der aktuellen Auswahl</span>`}
+        </div>
+      </div>
 
-  const totalW = Math.max(wrap.scrollWidth, tree.scrollWidth);
-  const totalH = Math.max(wrap.scrollHeight, tree.scrollHeight);
+      ${!activeSkill.isMilestone
+        ? `<button type="button" class="btn-primary st-open-wiki-btn" onclick="switchAppView('wissensraum'); jumpToNode('${activeSkill.id}');">Im Wissensraum öffnen ↗</button>`
+        : ''}
+    `;
+  } else {
+    inspEl.classList.add('hidden');
+  }
 
-  svg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`);
-  svg.style.width = totalW + 'px';
-  svg.style.height = totalH + 'px';
-  svg.innerHTML = '';
+  renderMath(nodesLayerEl);
+  renderMath(inspEl);
 
-  const wrapRect = wrap.getBoundingClientRect();
+  const indicator = document.getElementById('zoom-indicator');
+  if (indicator && activeAppView === 'skilltree') {
+    indicator.textContent = activeSkill ? `Skilltree · ${activeSkill.title}` : 'Skilltree (Kl. 5 → Q2)';
+  }
 
-  edges.forEach(e => {
-    const elFrom = document.getElementById('st-node-' + e.from);
-    const elTo = document.getElementById('st-node-' + e.to);
-    if (!elFrom || !elTo) return;
-
-    const r1 = elFrom.getBoundingClientRect();
-    const r2 = elTo.getBoundingClientRect();
-
-    // Vertikale Stützlinie: Unterkante der Stütze (x1, y1) -> Oberkante der untergeordneten Grundlage (x2, y2)
-    const x1 = r1.left + r1.width / 2 - wrapRect.left + wrap.scrollLeft;
-    const y1 = r1.bottom - wrapRect.top + wrap.scrollTop;
-    const x2 = r2.left + r2.width / 2 - wrapRect.left + wrap.scrollLeft;
-    const y2 = r2.top - wrapRect.top + wrap.scrollTop;
-
-    const dy = Math.max(26, Math.abs(y2 - y1) * 0.45);
-    const d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
-
-    const isDirectUp = activeId && e.to === activeId;
-    const isDirectDown = activeId && e.from === activeId;
-    const isChainUp = activeId && upstreamIds.has(e.from) && (upstreamIds.has(e.to) || e.to === activeId);
-    const isChainDown = activeId && (downstreamIds.has(e.from) || e.from === activeId) && downstreamIds.has(e.to);
-    const isHighlighted = isDirectUp || isDirectDown || isChainUp || isChainDown;
-    const isDimmed = activeId && !isHighlighted;
-
-    const cls = [
-      'st-connector',
-      e.kind === 'milestone' ? 'is-milestone-edge' : '',
-      e.kind === 'future-support' ? 'is-future-edge' : '',
-      isDirectUp || isChainUp ? 'is-up-highlight' : '',
-      isDirectDown || isChainDown ? 'is-down-highlight' : '',
-      isDimmed ? 'dimmed' : ''
-    ].filter(Boolean).join(' ');
-
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', d);
-    path.setAttribute('class', cls);
-    svg.appendChild(path);
-  });
+  if (resetCamera || !stHasInitializedCamera) {
+    stHasInitializedCamera = true;
+    focusSkilltreeOverview();
+  } else {
+    updateStTransform();
+  }
 }

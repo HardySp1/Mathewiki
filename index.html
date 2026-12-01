@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body data-zoom="macro" data-view="wissensraum">
 
@@ -89,7 +89,15 @@
   </div>
 
   <section id="skilltreeView" class="skilltree-view hidden" aria-label="Voraussetzungen und Skilltree">
-    <div class="skilltree-container" id="skilltreeContainer"></div>
+    <div id="stViewport" class="st-viewport">
+      <div id="stWorld" class="st-world">
+        <svg id="stEdges" class="st-edges-svg"></svg>
+        <div id="stNodesLayer" class="st-nodes-layer"></div>
+      </div>
+    </div>
+
+    <div class="st-floating-hud" id="stFloatingHud"></div>
+    <aside class="st-floating-inspector hidden" id="stFloatingInspector"></aside>
   </section>
 
   <div id="mediaModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('mediaModal')">
@@ -225,6 +233,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
